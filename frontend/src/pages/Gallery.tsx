@@ -2,14 +2,12 @@ import { useState } from 'react';
 import { Camera, Calendar, Tag, Eye, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-// Eagerly import all assets starting with gallary- or gallery- from both assets and public directories
+// Eagerly import assets from src/assets only (public directory assets are referenced as URLs)
 const images = import.meta.glob<{ default: string }>([
   '../assets/gallary-*',
   '../assets/gallery-*',
   '../assets/gallary_*',
   '../assets/gallery_*',
-  '../../public/gallary-*',
-  '../../public/gallery-*'
 ], { eager: true });
 
 // Define hand-coded rich metadata map for known IDs
@@ -52,13 +50,17 @@ interface PhotoItem {
   url: string;
 }
 
+// Public gallery image IDs (files in /public/gallery-XX.jpg)
+const publicGalleryIds = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,19,20,21,22,23,24,26,27,28,29,30];
+
 const buildDynamicPhotos = (): PhotoItem[] => {
   const list: PhotoItem[] = [];
   const processedIds = new Set<number>();
 
+  // Add images from src/assets (imported via glob)
   Object.entries(images).forEach(([key, val]) => {
     const parts = key.split('/');
-    const filename = parts[parts.length - 1]; // e.g. "gallery-19.jpg"
+    const filename = parts[parts.length - 1];
     const match = filename.match(/(?:gallery|gallary)[-_](\d+)/i);
     
     if (match) {
@@ -66,7 +68,6 @@ const buildDynamicPhotos = (): PhotoItem[] => {
       if (!processedIds.has(id)) {
         processedIds.add(id);
         
-        // Find metadata
         const metadata = knownMetadata[id] || {
           title: `School Activity ${id}`,
           category: "Classroom Activities",
@@ -74,23 +75,38 @@ const buildDynamicPhotos = (): PhotoItem[] => {
           desc: "Students participating in co-curricular activities and campus events."
         };
 
-        // Determine URL
-        let url = '';
-        if (key.includes('/public/')) {
-          url = `/${filename}`;
-        } else {
-          url = val.default;
-        }
-
         list.push({
           id,
           title: metadata.title,
           category: metadata.category,
           date: metadata.date,
           desc: metadata.desc,
-          url
+          url: val.default
         });
       }
+    }
+  });
+
+  // Add images from /public directory using static URL strings
+  publicGalleryIds.forEach((id) => {
+    if (!processedIds.has(id)) {
+      processedIds.add(id);
+      const filename = `gallery-${String(id).padStart(2, '0')}.jpg`;
+      const metadata = knownMetadata[id] || {
+        title: `School Activity ${id}`,
+        category: "Classroom Activities",
+        date: "2026",
+        desc: "Students participating in co-curricular activities and campus events."
+      };
+
+      list.push({
+        id,
+        title: metadata.title,
+        category: metadata.category,
+        date: metadata.date,
+        desc: metadata.desc,
+        url: `/${filename}`
+      });
     }
   });
 

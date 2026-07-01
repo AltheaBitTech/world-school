@@ -1,0 +1,110 @@
+# Docs for the Azure Web Apps Deploy action: https://github.com/Azure/webapps-deploy
+# More GitHub Actions for Azure: https://github.com/Azure/actions
+
+name: Build and deploy Node.js app to Azure Web App - world-school
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write #This is required for requesting the JWT
+      contents: read #This is required for actions/checkout
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js version
+        uses: actions/setup-node@v3
+        with:
+          node-version: '24.x'
+
+      - name: npm install, build, and test
+        working-directory: frontend
+        run: |
+          npm install
+          npm run build --if-present
+          npm run test --if-present
+
+      - name: Add web.config for SPA routing
+        run: |
+          cat > frontend/dist/web.config <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <configuration>
+            <system.webServer>
+              <defaultDocument>
+                <files>
+                  <clear />
+                  <add value="index.html" />
+                </files>
+              </defaultDocument>
+              <rewrite>
+                <rules>
+                  <rule name="SPA fallback" stopProcessing="true">
+                    <match url=".*" />
+                    <conditions logicalGrouping="MatchAll">
+                      <add input="{REQUEST_FILENAME}" matchType="IsFile" negate="true" />
+                      <add input="{REQUEST_FILENAME}" matchType="IsDirectory" negate="true" />
+                    </conditions>
+                    <action type="Rewrite" url="/index.html" />
+                  </rule>
+                </rules>
+              </rewrite>
+              <staticContent>
+                <mimeMap fileExtension=".webmanifest" mimeType="application/manifest+json" />
+              </staticContent>
+            </system.webServer>
+          </configuration>
+          EOF
+          rm -f frontend/dist/hostingstart.html
+
+      - name: Verify dist content
+        run: |
+          test -f frontend/dist/index.html
+          test ! -f frontend/dist/hostingstart.html
+          ls -la frontend/dist
+      
+      - name: Login to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_EF11D513615047D6A70B8A2461EDC420 }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_41B45D1F2627464EB7BCE72A0CE6FB80 }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_0C04C5F95A8E43F0B32948B428EC5666 }}
+
+      - name: Resolve resource group
+        id: appmeta
+        run: |
+          RG=$(az webapp list --query "[?name=='world-school'].resourceGroup | [0]" -o tsv)
+          if [ -z "$RG" ]; then
+            echo "resource-group lookup failed for world-school"
+            exit 1
+          fi
+          echo "resource_group=$RG" >> "$GITHUB_OUTPUT"
+
+      - name: Configure startup command for Vite SPA
+        run: |
+          az webapp config set \
+            --resource-group "${{ steps.appmeta.outputs.resource_group }}" \
+            --name world-school \
+            --startup-file "pm2 serve /home/site/wwwroot --no-daemon --spa --port 8080"
+
+      - name: Create deploy package
+        run: |
+          cd frontend/dist
+          zip -r ../../site.zip .
+
+      - name: Deploy to Azure Web App (clean)
+        run: |
+          az webapp deploy \
+            --resource-group "${{ steps.appmeta.outputs.resource_group }}" \
+            --name world-school \
+            --src-path site.zip \
+            --type zip \
+            --clean true \
+            --restart true
+          
