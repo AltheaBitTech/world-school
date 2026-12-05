@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Mail, Phone, MapPin, Clock, CheckCircle, UserCheck, AlertCircle } from 'lucide-react';
+import { submitForm, SUBMIT_ERROR_MESSAGE } from '../lib/submitForm';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -13,6 +14,8 @@ const Contact = () => {
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const handleValidate = () => {
     const errs: Record<string, string> = {};
@@ -43,11 +46,18 @@ const Contact = () => {
     return Object.keys(errs).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (handleValidate()) {
+    if (isSending || !handleValidate()) return;
+    setIsSending(true);
+    setSubmitError('');
+    try {
+      await submitForm(`Website Contact – ${formData.department || "General"}`, formData);
       setIsSubmitted(true);
-      console.log("Contact Form Inquiry Submitted:", formData);
+    } catch {
+      setSubmitError(SUBMIT_ERROR_MESSAGE);
+    } finally {
+      setIsSending(false);
     }
   };
 
@@ -249,11 +259,17 @@ const Contact = () => {
                     {errors.captcha && <span className="text-[10px] text-brand-red font-bold flex items-center mt-1"><AlertCircle className="w-3 h-3 mr-1" />{errors.captcha}</span>}
                   </div>
 
+                  {submitError && (
+                    <p className="text-xs text-brand-red font-bold flex items-center" role="alert">
+                      <AlertCircle className="w-4 h-4 mr-1.5 shrink-0" />{submitError}
+                    </p>
+                  )}
                   <button
                     type="submit"
-                    className="w-full bg-gradient-to-r from-brand-red to-rose-600 hover:from-brand-red hover:to-rose-600 text-white font-bold py-3.5 rounded-xl shadow-md transition-all text-xs cursor-pointer"
+                    disabled={isSending}
+                    className="w-full bg-gradient-to-r from-brand-red to-rose-600 hover:from-brand-red hover:to-rose-600 text-white font-bold py-3.5 rounded-xl shadow-md transition-all text-xs cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    Dispatch Message
+                    {isSending ? 'Sending…' : 'Dispatch Message'}
                   </button>
                 </form>
               )}

@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence, useMotionValue, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
   Sparkles,
@@ -10,6 +10,8 @@ import {
   Play,
   X,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Compass,
   Cpu,
   Tv,
@@ -24,22 +26,73 @@ import {
 import { staffMembers } from '../data/staff';
 
 
+const SLIDE_DURATION = 6000;
+
+const HERO_BANNERS = [
+  {
+    url: '/school_campus_front.png',
+    tag: 'Our Campus',
+    title: 'State-of-the-Art Infrastructure',
+    desc: 'Lush green academic campus in Washim designed for safety and visual learning.',
+    position: 'center 70%',
+  },
+  {
+    url: '/school_classroom.png',
+    tag: 'Academics',
+    title: 'Digital Smart Classrooms',
+    desc: 'Modern interactive visual boards and individual guidance setups for students.',
+    position: 'center 45%',
+  },
+];
+
 const Home = () => {
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
+  const [isHeroPaused, setIsHeroPaused] = useState(false);
+  const slideProgress = useMotionValue(0);
+  const touchStartX = useRef<number | null>(null);
+  const prefersReducedMotion = useReducedMotion();
 
-  const heroBanners = [
-    { url: '/school_campus_front.png', title: 'State-of-the-Art Infrastructure', desc: 'Lush green academic campus in Washim designed for safety and visual learning.' },
-    { url: '/school_classroom.png', title: 'Digital Smart Classrooms', desc: 'Modern interactive visual boards and individual guidance setups for students.' }
-  ];
+  const goToSlide = (idx: number) => {
+    const n = HERO_BANNERS.length;
+    setActiveSlide(((idx % n) + n) % n);
+    slideProgress.set(0);
+  };
 
+  // Autoplay: advance a progress value each frame (pausable mid-slide) and
+  // move to the next slide when it fills. Uses a motion value, so the progress
+  // bar animates without re-rendering the page every frame.
   useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveSlide(prev => (prev + 1) % heroBanners.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, [heroBanners.length]);
+    if (isHeroPaused) return;
+    let frame = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      const next = slideProgress.get() + (now - last) / SLIDE_DURATION;
+      last = now;
+      if (next >= 1) {
+        slideProgress.set(0);
+        setActiveSlide((s) => (s + 1) % HERO_BANNERS.length);
+      } else {
+        slideProgress.set(next);
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [isHeroPaused, slideProgress]);
+
+  // Preload the other slides so crossfades never show a blank frame
+  useEffect(() => {
+    HERO_BANNERS.forEach(({ url }) => { new Image().src = url; });
+  }, []);
+
+  const heroHighlights = [
+    { label: 'Smart Classrooms', icon: Tv },
+    { label: 'Robotics & Coding', icon: Cpu },
+    { label: 'Advanced Sports Arena', icon: Trophy },
+    { label: 'GPS Secured Transit', icon: Bus },
+  ];
 
   const stats = [
     { label: 'Board Result Rate', value: '100%', icon: Trophy },
@@ -119,37 +172,87 @@ const Home = () => {
   return (
     <div className="flex flex-col overflow-x-hidden">
       
-      {/* 1. Hero Banner */}
-      <section className="relative bg-gradient-to-b from-blue-50/70 via-white to-slate-50 pt-28 pb-20 lg:pt-36 lg:pb-32 flex items-center overflow-hidden">
-        {/* Glow Effects */}
-        <div className="absolute top-1/4 left-1/10 w-[400px] h-[400px] bg-brand-blue/5 rounded-full blur-3xl animate-pulse-subtle"></div>
-        <div className="absolute bottom-1/4 right-1/10 w-[400px] h-[400px] bg-brand-red/5 rounded-full blur-3xl"></div>
+      {/* 1. Hero Banner: full-width photo slideshow */}
+      <section
+        className="relative min-h-[88vh] lg:min-h-screen flex items-center overflow-hidden bg-slate-950 pt-48 pb-28 sm:pt-40 lg:pt-44 lg:pb-36"
+        aria-roledescription="carousel"
+        aria-label="The World School highlights"
+        onTouchStart={(e) => { touchStartX.current = e.touches[0].clientX; }}
+        onTouchEnd={(e) => {
+          if (touchStartX.current === null) return;
+          const dx = e.changedTouches[0].clientX - touchStartX.current;
+          touchStartX.current = null;
+          if (Math.abs(dx) > 50) goToSlide(activeSlide + (dx < 0 ? 1 : -1));
+        }}
+      >
+        {/* Background slides: crossfade + slow Ken Burns zoom */}
+        <div className="absolute inset-0">
+          <AnimatePresence initial={false}>
+            <motion.div
+              key={activeSlide}
+              className="absolute inset-0"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1.2, ease: 'easeInOut' }}
+            >
+              <motion.img
+                src={HERO_BANNERS[activeSlide].url}
+                alt={HERO_BANNERS[activeSlide].title}
+                className="w-full h-full object-cover"
+                style={{ objectPosition: HERO_BANNERS[activeSlide].position }}
+                initial={{ scale: prefersReducedMotion ? 1 : 1.04 }}
+                animate={{ scale: prefersReducedMotion ? 1 : 1.14 }}
+                transition={{ duration: SLIDE_DURATION / 1000 + 1.5, ease: 'linear' }}
+              />
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Readability overlays */}
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-brand-blue/75 to-brand-blue/10"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/40"></div>
+          <div
+            className="absolute inset-0 opacity-[0.07] pointer-events-none"
+            style={{
+              backgroundImage:
+                'linear-gradient(rgba(255,255,255,.7) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.7) 1px, transparent 1px)',
+              backgroundSize: '56px 56px',
+              maskImage: 'linear-gradient(to right, black, transparent 75%)',
+              WebkitMaskImage: 'linear-gradient(to right, black, transparent 75%)',
+            }}
+          ></div>
+          <div className="absolute -bottom-40 -left-40 w-[560px] h-[560px] rounded-full bg-brand-red/20 blur-3xl animate-pulse-subtle pointer-events-none"></div>
+        </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
-            {/* Left Column: Heading, highlights and CTAs */}
-            <div className="lg:col-span-6 space-y-6 text-left">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-end">
+
+            {/* Left: heading, highlights and CTAs */}
+            <div className="lg:col-span-7 space-y-6 text-left">
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
-                className="inline-flex items-center space-x-2 bg-brand-red/10 border border-brand-red/20 text-brand-red px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest animate-pulse-subtle"
+                className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md border border-white/20 text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest shadow-lg"
               >
-                <Sparkles className="w-4 h-4 text-brand-gold animate-bounce" />
+                <Sparkles className="w-4 h-4 text-brand-gold" />
                 <span>Admissions Open 2026-27</span>
+                <span className="relative flex w-2 h-2 ml-1">
+                  <span className="absolute inline-flex w-full h-full rounded-full bg-emerald-400 opacity-75 animate-ping"></span>
+                  <span className="relative inline-flex w-2 h-2 rounded-full bg-emerald-400"></span>
+                </span>
               </motion.div>
 
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                className="text-4xl sm:text-5xl md:text-6xl font-display font-black text-brand-blue leading-tight"
+                transition={{ duration: 0.6, delay: 0.1 }}
+                className="text-5xl sm:text-6xl lg:text-7xl font-display font-black text-white leading-[1.05] drop-shadow-lg"
               >
                 The World School, <br />
-                <span className="text-brand-red relative inline-block">
+                <span className="relative inline-block bg-gradient-to-r from-rose-500 via-brand-red to-brand-gold bg-clip-text text-transparent pb-2">
                   Washim
-                  <svg className="absolute -bottom-2.5 left-0 w-full h-3 text-brand-red/20" viewBox="0 0 100 10" preserveAspectRatio="none">
+                  <svg className="absolute -bottom-1 left-0 w-full h-3 text-brand-gold/60" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
                     <path d="M0 5 Q 50 0 100 5 L 100 10 L 0 10 Z" fill="currentColor" />
                   </svg>
                 </span>
@@ -159,7 +262,7 @@ const Home = () => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
-                className="text-lg sm:text-xl font-display font-bold text-slate-800"
+                className="text-lg sm:text-xl font-display font-bold text-white/90"
               >
                 CBSE Affiliated • Nursery to Grade X
               </motion.p>
@@ -168,34 +271,27 @@ const Home = () => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.25 }}
-                className="text-slate-500 text-sm sm:text-base max-w-xl leading-relaxed font-medium"
+                className="text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed font-medium"
               >
-                Equipping young students with critical reasoning, advanced robotics skills, co-curricular arts, and a safe learning campus. 
+                Equipping young students with critical reasoning, advanced robotics skills, co-curricular arts, and a safe learning campus.
               </motion.p>
 
-              {/* Key Bullet List */}
+              {/* Highlight chips */}
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.8, delay: 0.3 }}
-                className="grid grid-cols-2 gap-y-2 gap-x-4 max-w-md pt-2 text-xs sm:text-sm text-slate-700 font-bold"
+                className="flex flex-wrap gap-2 max-w-xl pt-1"
               >
-                <div className="flex items-center space-x-2">
-                  <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs">✓</span>
-                  <span>Smart Classrooms</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs">✓</span>
-                  <span>Robotics & Coding</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs">✓</span>
-                  <span>Advanced Sports Arena</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs">✓</span>
-                  <span>GPS Secured Transit</span>
-                </div>
+                {heroHighlights.map(({ label, icon: Icon }) => (
+                  <span
+                    key={label}
+                    className="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-sm border border-white/15 text-white text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full"
+                  >
+                    <Icon className="w-4 h-4 text-brand-gold" />
+                    {label}
+                  </span>
+                ))}
               </motion.div>
 
               {/* CTA Buttons */}
@@ -203,20 +299,20 @@ const Home = () => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.45 }}
-                className="flex flex-col sm:flex-row items-center space-y-3 sm:space-y-0 sm:space-x-4 pt-4"
+                className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 pt-3"
               >
                 <Link
                   to="/admissions"
-                  className="w-full sm:w-auto bg-gradient-to-r from-brand-red to-rose-600 text-white px-8 py-4 rounded-xl font-bold text-base hover:shadow-xl hover:shadow-brand-red/20 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center space-x-2"
+                  className="btn-shine w-full sm:w-auto bg-gradient-to-r from-brand-red to-rose-600 text-white px-8 py-4 rounded-xl font-bold text-base shadow-lg shadow-brand-red/30 hover:shadow-xl hover:shadow-brand-red/40 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center space-x-2"
                 >
                   <span>Apply for Admission</span>
                   <ArrowRight className="w-5 h-5" />
                 </Link>
                 <button
                   onClick={() => setIsVideoModalOpen(true)}
-                  className="w-full sm:w-auto bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 px-8 py-4 rounded-xl font-bold text-base transition-all flex items-center justify-center space-x-2 hover:scale-[1.02] active:scale-95 cursor-pointer shadow-sm"
+                  className="w-full sm:w-auto bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/30 px-8 py-4 rounded-xl font-bold text-base transition-all flex items-center justify-center space-x-2 hover:scale-[1.02] active:scale-95 cursor-pointer"
                 >
-                  <Play className="w-4 h-4 fill-slate-800 text-slate-800" />
+                  <Play className="w-4 h-4 fill-white text-white" />
                   <span>Book Campus Visit</span>
                 </button>
               </motion.div>
@@ -226,81 +322,113 @@ const Home = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.8, delay: 0.6 }}
-                className="flex items-center space-x-6 text-[11px] font-bold text-slate-400 uppercase tracking-widest pt-4"
+                className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] font-bold text-slate-300/80 uppercase tracking-widest pt-2"
               >
-                <span>● CBSE Affiliation</span>
-                <span>● 1:25 Ratio</span>
-                <span>● 24/7 Security</span>
+                <span className="flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />CBSE Affiliation</span>
+                <span className="flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />1:25 Ratio</span>
+                <span className="flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />24/7 Security</span>
               </motion.div>
             </div>
 
-            {/* Right Column: Interactive Banner Image Carousel */}
-            <div className="lg:col-span-6 relative w-full h-[320px] sm:h-[420px] md:h-[480px] lg:h-[520px] xl:h-[560px] rounded-3xl overflow-hidden shadow-2xl border-4 border-white mt-8 lg:mt-0 bg-slate-100">
-              
-              {/* Image Transition Slider */}
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeSlide}
-                  initial={{ opacity: 0, scale: 1.02 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.5 }}
-                  className="absolute inset-0 w-full h-full"
-                >
-                  <img
-                    src={heroBanners[activeSlide].url}
-                    alt={heroBanners[activeSlide].title}
-                    className="w-full h-full object-cover"
-                  />
-                  {/* Backdrop shading for text readability */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-black/20"></div>
-                </motion.div>
-              </AnimatePresence>
+            {/* Right: slide caption + controls */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.5 }}
+              className="lg:col-span-5 flex lg:justify-end"
+            >
+              <div
+                className="w-full max-w-md bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 shadow-2xl"
+                onMouseEnter={() => setIsHeroPaused(true)}
+                onMouseLeave={() => setIsHeroPaused(false)}
+                onFocus={() => setIsHeroPaused(true)}
+                onBlur={() => setIsHeroPaused(false)}
+              >
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-brand-gold">
+                    {HERO_BANNERS[activeSlide].tag}
+                  </span>
+                  <span className="font-display text-sm font-bold text-white/60 tabular-nums">
+                    <span className="text-white text-lg">{String(activeSlide + 1).padStart(2, '0')}</span>
+                    {' / '}
+                    {String(HERO_BANNERS.length).padStart(2, '0')}
+                  </span>
+                </div>
 
-              {/* Translucent Banner Details Overlay */}
-              <div className="absolute bottom-0 inset-x-0 p-5 text-white z-10">
-                <span className="text-[9px] font-bold tracking-widest uppercase bg-brand-red px-2 py-0.5 rounded-md mb-1.5 inline-block">
-                  Featured
-                </span>
-                <h4 className="font-display font-black text-base sm:text-lg text-white leading-tight">
-                  {heroBanners[activeSlide].title}
-                </h4>
-                <p className="text-[10px] sm:text-xs text-slate-300 mt-1 leading-relaxed">
-                  {heroBanners[activeSlide].desc}
-                </p>
-              </div>
+                <div aria-live="polite" className="min-h-[76px]">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeSlide}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.35 }}
+                    >
+                      <h2 className="font-display font-black text-lg sm:text-xl text-white leading-tight">
+                        {HERO_BANNERS[activeSlide].title}
+                      </h2>
+                      <p className="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                        {HERO_BANNERS[activeSlide].desc}
+                      </p>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
 
-              {/* Dot navigation indicators */}
-              <div className="absolute top-4 right-4 flex space-x-1.5 z-20 bg-slate-950/30 backdrop-blur-xs px-2.5 py-1.5 rounded-full border border-white/10">
-                {heroBanners.map((_, idx) => (
+                <div className="flex items-center gap-3 mt-4">
+                  <div className="flex-1 flex gap-2">
+                    {HERO_BANNERS.map((banner, idx) => (
+                      <button
+                        key={banner.url}
+                        onClick={() => goToSlide(idx)}
+                        aria-label={`Show slide ${idx + 1}: ${banner.title}`}
+                        aria-current={idx === activeSlide}
+                        className="flex-1 py-2 cursor-pointer"
+                      >
+                        <span className="block h-1 rounded-full bg-white/25 overflow-hidden">
+                          <motion.span
+                            className="block h-full w-full bg-white origin-left"
+                            style={{ scaleX: idx === activeSlide ? slideProgress : idx < activeSlide ? 1 : 0 }}
+                          />
+                        </span>
+                      </button>
+                    ))}
+                  </div>
                   <button
-                    key={idx}
-                    onClick={() => setActiveSlide(idx)}
-                    className={`w-2 h-2 rounded-full transition-all cursor-pointer ${
-                      activeSlide === idx ? 'bg-white w-4' : 'bg-white/50'
-                    }`}
-                    aria-label={`Slide ${idx + 1}`}
-                  />
-                ))}
+                    onClick={() => goToSlide(activeSlide - 1)}
+                    aria-label="Previous slide"
+                    className="w-9 h-9 rounded-full border border-white/25 bg-white/10 text-white hover:bg-white hover:text-brand-blue flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={() => goToSlide(activeSlide + 1)}
+                    aria-label="Next slide"
+                    className="w-9 h-9 rounded-full border border-white/25 bg-white/10 text-white hover:bg-white hover:text-brand-blue flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
+            </motion.div>
 
-              {/* Side Floating Tag: Campus Standard */}
-              <div className="absolute top-4 left-4 bg-brand-blue/90 backdrop-blur-xs border border-brand-blue/20 text-white rounded-lg px-2.5 py-1 text-[9px] font-bold tracking-wider uppercase z-20">
-                ★ Washim Campus
+          </div>
+        </div>
+      </section>
+
+      {/* Stats card overlapping the hero's bottom edge */}
+      <section className="relative z-20 -mt-14 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto bg-white rounded-2xl shadow-xl shadow-slate-900/10 border border-slate-100 grid grid-cols-2 md:grid-cols-4 gap-y-2 p-2">
+          {stats.map(({ label, value, icon: Icon }) => (
+            <div key={label} className="flex items-center gap-3 p-4 sm:p-5">
+              <div className="w-11 h-11 shrink-0 rounded-xl bg-brand-blue/5 text-brand-blue flex items-center justify-center">
+                <Icon className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="text-2xl sm:text-3xl font-black font-display text-brand-blue leading-none">{value}</div>
+                <div className="text-[10px] sm:text-[11px] text-slate-500 font-bold uppercase tracking-wider mt-1">{label}</div>
               </div>
             </div>
-
-          </div>
-
-          {/* Stats Bar (Scrolled Bottom margin helper) */}
-          <div className="pt-16 max-w-4xl mx-auto border-t border-slate-200/80 mt-12 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            {stats.map((stat, index) => (
-              <div key={index} className="flex flex-col items-center">
-                <div className="text-2xl sm:text-3xl font-black text-brand-blue">{stat.value}</div>
-                <div className="text-xs text-slate-500 font-bold uppercase tracking-wider mt-1">{stat.label}</div>
-              </div>
-            ))}
-          </div>
+          ))}
         </div>
       </section>
 

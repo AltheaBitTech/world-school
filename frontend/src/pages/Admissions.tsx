@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { ClipboardList, CheckCircle, AlertCircle } from 'lucide-react';
+import { submitForm, SUBMIT_ERROR_MESSAGE } from '../lib/submitForm';
 
 const Admissions = () => {
   // Form State
@@ -15,6 +16,8 @@ const Admissions = () => {
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   
   // Anti-spam Math Challenge
   const [captchaNum1, setCaptchaNum1] = useState(0);
@@ -95,11 +98,18 @@ const Admissions = () => {
     return Object.keys(tempErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (validateForm()) {
+    if (isSending || !validateForm()) return;
+    setIsSending(true);
+    setSubmitError('');
+    try {
+      await submitForm(`New Admission Inquiry – ${formData.studentName}, Grade ${formData.grade}`, formData);
       setIsSubmitted(true);
-      console.log("Admission Enquiry Data:", formData);
+    } catch {
+      setSubmitError(SUBMIT_ERROR_MESSAGE);
+    } finally {
+      setIsSending(false);
     }
   };
 
@@ -333,11 +343,17 @@ const Admissions = () => {
                     {errors.captchaInput && <span className="text-[10px] text-brand-red font-bold flex items-center mt-1"><AlertCircle className="w-3.5 h-3.5 mr-1" />{errors.captchaInput}</span>}
                   </div>
 
+                  {submitError && (
+                    <p className="text-xs text-brand-red font-bold flex items-center" role="alert">
+                      <AlertCircle className="w-4 h-4 mr-1.5 shrink-0" />{submitError}
+                    </p>
+                  )}
                   <button
                     type="submit"
-                    className="w-full bg-gradient-to-r from-brand-red to-rose-600 hover:from-brand-red hover:to-rose-600 text-white font-bold py-3.5 rounded-xl shadow-lg hover:shadow-brand-red/10 active:scale-98 transition-all text-sm mt-4 cursor-pointer"
+                    disabled={isSending}
+                    className="w-full bg-gradient-to-r from-brand-red to-rose-600 hover:from-brand-red hover:to-rose-600 text-white font-bold py-3.5 rounded-xl shadow-lg hover:shadow-brand-red/10 active:scale-98 transition-all text-sm mt-4 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    Submit Enrollment Inquiry
+                    {isSending ? 'Sending…' : 'Submit Enrollment Inquiry'}
                   </button>
                 </form>
               )}

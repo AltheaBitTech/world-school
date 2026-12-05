@@ -2,17 +2,28 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, Send, Award } from 'lucide-react';
 import wslogo from '../assets/wslogo.png';
+import { submitForm, SUBMIT_ERROR_MESSAGE } from '../lib/submitForm';
 
 const Footer = () => {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [subscribeError, setSubscribeError] = useState('');
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (email) {
+    if (!email || isSending) return;
+    setIsSending(true);
+    setSubscribeError('');
+    try {
+      await submitForm('Newsletter Subscription', { email });
       setSubscribed(true);
       setEmail('');
       setTimeout(() => setSubscribed(false), 5000);
+    } catch {
+      setSubscribeError(SUBMIT_ERROR_MESSAGE);
+    } finally {
+      setIsSending(false);
     }
   };
 
@@ -103,7 +114,8 @@ const Footer = () => {
                 />
                 <button
                   type="submit"
-                  className="absolute right-1 top-1 bottom-1 bg-brand-red text-white px-3 rounded-md hover:bg-red-600 transition-colors cursor-pointer"
+                  disabled={isSending}
+                  className="absolute right-1 top-1 bottom-1 bg-brand-red text-white px-3 rounded-md hover:bg-red-600 transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                   aria-label="Subscribe"
                 >
                   <Send className="w-4 h-4" />
@@ -113,6 +125,11 @@ const Footer = () => {
             {subscribed && (
               <p className="text-brand-teal text-xs font-semibold mt-2 animate-pulse-subtle">
                 ✔ Successfully subscribed! Thank you.
+              </p>
+            )}
+            {subscribeError && (
+              <p className="text-brand-red text-xs font-semibold mt-2" role="alert">
+                {subscribeError}
               </p>
             )}
             

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Bus, CheckCircle, AlertCircle } from 'lucide-react';
+import { submitForm, SUBMIT_ERROR_MESSAGE } from '../lib/submitForm';
 
 const Transport = () => {
   const [formData, setFormData] = useState({
@@ -12,6 +13,8 @@ const Transport = () => {
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const routes = [
     { id: "R1", name: "Washim Town Route", path: "Lakhala Road ➜ Shivaji Chowk ➜ Civil Lines ➜ Bypass Crossing", timing: "07:15 AM / 02:40 PM" },
@@ -45,11 +48,18 @@ const Transport = () => {
     return Object.keys(temp).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (handleValidate()) {
+    if (isSending || !handleValidate()) return;
+    setIsSending(true);
+    setSubmitError('');
+    try {
+      await submitForm(`Transport Inquiry – ${formData.pickupLocation}`, formData);
       setIsSubmitted(true);
-      console.log("Transport Inquiry Submitted:", formData);
+    } catch {
+      setSubmitError(SUBMIT_ERROR_MESSAGE);
+    } finally {
+      setIsSending(false);
     }
   };
 
@@ -216,11 +226,17 @@ const Transport = () => {
                     />
                   </div>
 
+                  {submitError && (
+                    <p className="text-xs text-brand-red font-bold flex items-center" role="alert">
+                      <AlertCircle className="w-4 h-4 mr-1.5 shrink-0" />{submitError}
+                    </p>
+                  )}
                   <button
                     type="submit"
-                    className="w-full bg-gradient-to-r from-brand-red to-rose-600 hover:from-brand-red hover:to-rose-600 text-white font-bold py-3 rounded-xl shadow-md transition-all text-xs cursor-pointer"
+                    disabled={isSending}
+                    className="w-full bg-gradient-to-r from-brand-red to-rose-600 hover:from-brand-red hover:to-rose-600 text-white font-bold py-3 rounded-xl shadow-md transition-all text-xs cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    Check Route coverage
+                    {isSending ? 'Sending…' : 'Check Route coverage'}
                   </button>
                 </form>
               )}

@@ -67,6 +67,33 @@
   animation: pulse-subtle 4s ease-in-out infinite;
 }
 
+/* Light sweep across a button on hover */
+@keyframes shine {
+  to { left: 125%; }
+}
+
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+.btn-shine:hover::after {
+  animation: shine 0.9s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-shine:hover::after { animation: none; }
+}
+
 /* Shimmer Effect */
 .shimmer {
   background: linear-gradient(90deg, #F1F5F9 25%, #E2E8F0 50%, #F1F5F9 75%);
