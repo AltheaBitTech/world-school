@@ -1,130 +1,10 @@
-import { useState } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Camera, Calendar, Tag, Eye, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { galleryPhotos as photos, galleryCategories } from '../data/gallery';
 
-// Eagerly import assets from src/assets only (public directory assets are referenced as URLs)
-const images = import.meta.glob<{ default: string }>([
-  '../assets/gallary-*',
-  '../assets/gallery-*',
-  '../assets/gallary_*',
-  '../assets/gallery_*',
-], { eager: true });
-
-// Define hand-coded rich metadata map for known IDs
-const knownMetadata: Record<number, { title: string; category: string; date: string; desc: string }> = {
-  1: { title: "Cultural Dance Performance", category: "Annual Day", date: "Dec 2025", desc: "Students performing traditional folk dances during the annual day cultural showcase." },
-  2: { title: "100m Sprint Finals", category: "Sports Day", date: "Jan 2026", desc: "Final heat of the senior boys 100-meter dash competition." },
-  3: { title: "Smart Irrigation Model", category: "Science Exhibition", date: "Feb 2026", desc: "Grade VIII students explaining their soil-moisture sensor project." },
-  4: { title: "Microscope Observation", category: "Classroom Activities", date: "Mar 2026", desc: "Practical biology class studying cell structure in onion peels." },
-  5: { title: "Line Follower Contest", category: "Robotics", date: "Jan 2026", desc: "Autonomous bots constructed by the STEM club completing the obstacle route." },
-  6: { title: "Visit to Historical Fort", category: "Field Trips", date: "Nov 2025", desc: "Social science study trip exploring local heritage architecture." },
-  7: { title: "Senior Class Graduation", category: "Graduation Ceremony", date: "Apr 2026", desc: "Grade X students receiving their secondary course completion certificates." },
-  8: { title: "Relay Race Trophy Winners", category: "Sports Day", date: "Jan 2026", desc: "Blue house team celebrating victory at the athletic relay event." },
-  9: { title: "Thermodynamics Display", category: "Science Exhibition", date: "Feb 2026", desc: "Model presenting heat transfer systems and thermal insulation." },
-  10: { title: "Chemistry Lab Titration", category: "Classroom Activities", date: "Mar 2026", desc: "Secondary students learning chemical volume calculations." },
-  11: { title: "Arduino Robotic Arms", category: "Robotics", date: "Feb 2026", desc: "Demonstration of modular claw bots programmed to sort object boxes." },
-  12: { title: "Botanical Garden Excursion", category: "Field Trips", date: "Oct 2025", desc: "Observing biodiversity and local plant species on a field project." },
-  13: { title: "Robotic Soccer Match", category: "Robotics", date: "Mar 2026", desc: "STEM club testing their autonomous mobile robots on the play-field." },
-  14: { title: "Art and Poster Making", category: "Classroom Activities", date: "Oct 2025", desc: "Fine arts workshop promoting ecological awareness and clean energy concepts." },
-  15: { title: "Tug of War Champions", category: "Sports Day", date: "Jan 2026", desc: "Inter-house athletic competition demonstrating teamwork and physical grit." },
-  16: { title: "Drama Performance", category: "Annual Day", date: "Dec 2025", desc: "Students performing a historical theatre play during the annual celebration." },
-  19: { title: "Science Lab Experiment", category: "Classroom Activities", date: "Mar 2026", desc: "Secondary students performing volumetric acid-base titration in chemistry lab." },
-  20: { title: "Annual Cultural Dance", category: "Annual Day", date: "Dec 2025", desc: "Graceful classical performance by junior grade students on stage." },
-  21: { title: "Basketball Tournament", category: "Sports Day", date: "Jan 2026", desc: "Intense finals match between the school Red and Gold house teams." },
-  22: { title: "Robotics Workshop", category: "Robotics", date: "Feb 2026", desc: "Hands-on training session on circuit building, microcontrollers, and IoT." },
-  23: { title: "Field Trip to Planetarium", category: "Field Trips", date: "Nov 2025", desc: "Primary students learning about solar system and cosmic objects." },
-  24: { title: "Science Exhibition Presentation", category: "Science Exhibition", date: "Feb 2026", desc: "Working prototype of solar energy generation models designed by students." },
-  26: { title: "Graduation Cap Toss", category: "Graduation Ceremony", date: "Apr 2026", desc: "Joyous celebration as senior grade students toss their caps upon graduation." },
-  27: { title: "Art and Craft Exhibition", category: "Annual Day", date: "Dec 2025", desc: "Display of student paintings, sculptures, and handmade origami works." },
-  28: { title: "Football Finals", category: "Sports Day", date: "Jan 2026", desc: "Stunning goal during the inter-school football tournament finals match." },
-  29: { title: "Computer Programming Lab", category: "Classroom Activities", date: "Mar 2026", desc: "Students learning logic coding and introductory Python algorithms." },
-  30: { title: "Robo-Soccer Competition", category: "Robotics", date: "Feb 2026", desc: "Customized robotic vehicles competing in control and defense drills." }
-};
-
-interface PhotoItem {
-  id: number;
-  title: string;
-  category: string;
-  date: string;
-  desc: string;
-  url: string;
-}
-
-// Public gallery image IDs (files in /public/gallery-XX.jpg)
-const publicGalleryIds = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,19,20,21,22,23,24,26,27,28,29,30];
-
-const buildDynamicPhotos = (): PhotoItem[] => {
-  const list: PhotoItem[] = [];
-  const processedIds = new Set<number>();
-
-  // Add images from src/assets (imported via glob)
-  Object.entries(images).forEach(([key, val]) => {
-    const parts = key.split('/');
-    const filename = parts[parts.length - 1];
-    const match = filename.match(/(?:gallery|gallary)[-_](\d+)/i);
-    
-    if (match) {
-      const id = parseInt(match[1], 10);
-      if (!processedIds.has(id)) {
-        processedIds.add(id);
-        
-        const metadata = knownMetadata[id] || {
-          title: `School Activity ${id}`,
-          category: "Classroom Activities",
-          date: "2026",
-          desc: "Students participating in co-curricular activities and campus events."
-        };
-
-        list.push({
-          id,
-          title: metadata.title,
-          category: metadata.category,
-          date: metadata.date,
-          desc: metadata.desc,
-          url: val.default
-        });
-      }
-    }
-  });
-
-  // Add images from /public directory using static URL strings
-  publicGalleryIds.forEach((id) => {
-    if (!processedIds.has(id)) {
-      processedIds.add(id);
-      const filename = `gallery-${String(id).padStart(2, '0')}.jpg`;
-      const metadata = knownMetadata[id] || {
-        title: `School Activity ${id}`,
-        category: "Classroom Activities",
-        date: "2026",
-        desc: "Students participating in co-curricular activities and campus events."
-      };
-
-      list.push({
-        id,
-        title: metadata.title,
-        category: metadata.category,
-        date: metadata.date,
-        desc: metadata.desc,
-        url: `/${filename}`
-      });
-    }
-  });
-
-  return list.sort((a, b) => a.id - b.id);
-};
-
-const photos = buildDynamicPhotos();
-
-const categories = [
-  'All',
-  'Annual Day',
-  'Sports Day',
-  'Science Exhibition',
-  'Classroom Activities',
-  'Robotics',
-  'Field Trips',
-  'Graduation Ceremony'
-];
+const categories = ['All', ...galleryCategories];
+const countFor = (cat: string) => (cat === 'All' ? photos.length : photos.filter((p) => p.category === cat).length);
 
 const Gallery = () => {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -134,28 +14,35 @@ const Gallery = () => {
     ? photos
     : photos.filter(p => p.category === activeCategory);
 
+  // Lightbox index is into filteredPhotos, so arrows stay within the chosen category.
   const openLightbox = (photoId: number) => {
-    const idx = photos.findIndex(p => p.id === photoId);
-    setSelectedPhotoIdx(idx);
+    setSelectedPhotoIdx(filteredPhotos.findIndex(p => p.id === photoId));
   };
 
-  const closeLightbox = () => {
-    setSelectedPhotoIdx(null);
-  };
+  const closeLightbox = useCallback(() => setSelectedPhotoIdx(null), []);
 
-  const showNext = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (selectedPhotoIdx !== null) {
-      setSelectedPhotoIdx((selectedPhotoIdx + 1) % photos.length);
-    }
-  };
+  const step = useCallback((delta: number) => {
+    setSelectedPhotoIdx((idx) =>
+      idx === null ? idx : (idx + delta + filteredPhotos.length) % filteredPhotos.length
+    );
+  }, [filteredPhotos.length]);
 
-  const showPrev = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (selectedPhotoIdx !== null) {
-      setSelectedPhotoIdx((selectedPhotoIdx - 1 + photos.length) % photos.length);
-    }
-  };
+  const showNext = (e: React.MouseEvent) => { e.stopPropagation(); step(1); };
+  const showPrev = (e: React.MouseEvent) => { e.stopPropagation(); step(-1); };
+
+  // Keyboard: Esc closes, arrows navigate
+  useEffect(() => {
+    if (selectedPhotoIdx === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowRight') step(1);
+      else if (e.key === 'ArrowLeft') step(-1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selectedPhotoIdx, step, closeLightbox]);
+
+  const selected = selectedPhotoIdx !== null ? filteredPhotos[selectedPhotoIdx] : null;
 
   return (
     <div className="pt-24 pb-16 bg-slate-50 min-h-screen">
@@ -166,7 +53,7 @@ const Gallery = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <h1 className="text-4xl sm:text-5xl font-display font-black mb-4 mt-4">School Gallery</h1>
           <p className="text-slate-400 max-w-xl mx-auto text-sm sm:text-base">
-            Capturing milestones, scientific projects, athletic trophies, and daily learning activities.
+            Moments from Annual Day, sports meets, celebrations and everyday life on our campus in Washim.
           </p>
         </div>
       </section>
@@ -177,7 +64,7 @@ const Gallery = () => {
           {categories.map(cat => (
             <button
               key={cat}
-              onClick={() => setActiveCategory(cat)}
+              onClick={() => { setActiveCategory(cat); setSelectedPhotoIdx(null); }}
               className={`px-4.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 border cursor-pointer ${
                 activeCategory === cat
                   ? 'bg-slate-950 text-white border-slate-950 shadow-md'
@@ -185,6 +72,7 @@ const Gallery = () => {
               }`}
             >
               {cat}
+              <span className="ml-1.5 text-[10px] text-slate-400">{countFor(cat)}</span>
             </button>
           ))}
         </div>
@@ -209,13 +97,13 @@ const Gallery = () => {
               >
                 <div className="aspect-[4/3] bg-gradient-to-tr from-slate-900 to-slate-950 flex flex-col justify-between p-4 relative overflow-hidden text-white">
                   {/* Image Background */}
-                  {p.url && (
-                    <img 
-                      src={p.url} 
-                      alt={p.title} 
-                      className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 z-0"
-                    />
-                  )}
+                  <img
+                    src={p.thumb}
+                    alt={p.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 z-0"
+                  />
                   {/* Dark overlay to ensure text contrast */}
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent z-5"></div>
                   
@@ -227,9 +115,11 @@ const Gallery = () => {
                     <span className="text-[10px] font-bold tracking-widest uppercase bg-brand-red text-white px-2 py-0.5 rounded-md">
                       {p.category}
                     </span>
-                    <span className="text-[10px] text-slate-300 bg-slate-950/70 backdrop-blur-xs px-2.5 py-1 rounded-md flex items-center">
-                      <Calendar className="w-3 h-3 mr-1" /> {p.date}
-                    </span>
+                    {p.date && (
+                      <span className="text-[10px] text-slate-300 bg-slate-950/70 backdrop-blur-xs px-2.5 py-1 rounded-md flex items-center">
+                        <Calendar className="w-3 h-3 mr-1" /> {p.date}
+                      </span>
+                    )}
                   </div>
                   
                   <div className="z-10 mt-auto">
@@ -253,7 +143,7 @@ const Gallery = () => {
 
       {/* Lightbox Modal */}
       <AnimatePresence>
-        {selectedPhotoIdx !== null && (
+        {selected && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -280,41 +170,38 @@ const Gallery = () => {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               onClick={e => e.stopPropagation()}
-              className="bg-slate-900 border border-slate-800 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl relative"
+              className="bg-slate-900 border border-slate-800 rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl relative"
             >
-              <div className="aspect-video bg-gradient-to-tr from-slate-900 to-slate-900 flex items-center justify-center relative overflow-hidden">
-                {photos[selectedPhotoIdx].url ? (
-                  <img 
-                    src={photos[selectedPhotoIdx].url} 
-                    alt={photos[selectedPhotoIdx].title} 
-                    className="w-full h-full object-cover z-0"
-                  />
-                ) : (
-                  <div className="flex flex-col items-center justify-center text-white p-8">
-                    <div className="w-20 h-20 rounded-2xl bg-white/5 flex items-center justify-center text-white border border-white/10 animate-float mb-4">
-                      <Camera className="w-10 h-10 text-brand-gold" />
-                    </div>
-                  </div>
-                )}
-                {/* Visual shade overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent z-5 pointer-events-none"></div>
-                <span className="absolute bottom-4 left-4 text-[10px] text-slate-400 font-bold bg-slate-950/60 px-3 py-1.5 rounded-lg border border-slate-800 z-10">
-                  {photos[selectedPhotoIdx].category} • Washim Campus
+              <div className="bg-slate-950 flex items-center justify-center relative">
+                <img
+                  key={selected.id}
+                  src={selected.src}
+                  alt={selected.title}
+                  width={selected.width}
+                  height={selected.height}
+                  className="w-full h-auto max-h-[65vh] object-contain"
+                />
+                <span className="absolute top-4 left-4 text-[10px] text-slate-300 font-bold bg-slate-950/70 px-3 py-1.5 rounded-lg border border-slate-800">
+                  {selectedPhotoIdx! + 1} / {filteredPhotos.length}
                 </span>
               </div>
               
               <div className="p-6 bg-slate-900 text-white">
                 <div className="flex items-center space-x-2 text-brand-gold text-xs font-bold uppercase tracking-wider mb-2">
                   <Tag className="w-3.5 h-3.5 mr-1" />
-                  <span>{photos[selectedPhotoIdx].category}</span>
-                  <span className="text-slate-600">•</span>
-                  <span className="text-slate-400 font-medium">{photos[selectedPhotoIdx].date}</span>
+                  <span>{selected.category}</span>
+                  {selected.date && (
+                    <>
+                      <span className="text-slate-600">•</span>
+                      <span className="text-slate-400 font-medium">{selected.date}</span>
+                    </>
+                  )}
                 </div>
                 <h3 className="font-display font-black text-xl mb-2">
-                  {photos[selectedPhotoIdx].title}
+                  {selected.title}
                 </h3>
                 <p className="text-slate-400 text-sm leading-relaxed">
-                  {photos[selectedPhotoIdx].desc}
+                  {selected.desc}
                 </p>
               </div>
             </motion.div>

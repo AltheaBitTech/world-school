@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Bus, CheckCircle, AlertCircle } from 'lucide-react';
 import { submitForm, SUBMIT_ERROR_MESSAGE } from '../lib/submitForm';
+import { school } from '../data/school';
 
 const Transport = () => {
   const [formData, setFormData] = useState({
@@ -16,18 +17,11 @@ const Transport = () => {
   const [isSending, setIsSending] = useState(false);
   const [submitError, setSubmitError] = useState('');
 
-  const routes = [
-    { id: "R1", name: "Washim Town Route", path: "Lakhala Road ➜ Shivaji Chowk ➜ Civil Lines ➜ Bypass Crossing", timing: "07:15 AM / 02:40 PM" },
-    { id: "R2", name: "Akola Road Route", path: "Pundlik Nagar ➜ Ambika Garden ➜ Devpeth ➜ School Campus", timing: "07:05 AM / 02:50 PM" },
-    { id: "R3", name: "Pusad Road Route", path: "Karanje Nagar ➜ Civil Hospital Road ➜ Risod Naka ➜ Campus", timing: "07:10 AM / 02:45 PM" },
-    { id: "R4", name: "Hingoli Road Route", path: "Savitri Phule Colony ➜ Degav Crossing ➜ Town Square ➜ Campus", timing: "07:00 AM / 02:55 PM" }
-  ];
-
   const regulations = [
-    { title: "24/7 GPS Tracking", desc: "Our transport division monitors active buses using real-time global navigation systems. Parents get coordinates tracking feeds." },
-    { title: "Lady Attendant Support", desc: "Every single school bus contains a verified female attendant to assist students with entry, seating, and exit hangovers." },
-    { title: "CCTV Camera Coverage", desc: "Equipped with internal CCTV configurations recording student conduct, safety buffers, and speeds." },
-    { title: "Speed Governors", desc: "Engines are limited to a speed cap of 40 km/h under CBSE school transit mandates." }
+    { title: "School Bus Service", desc: "The school runs its own buses for students from Washim and nearby areas." },
+    { title: "Routes on Request", desc: "Routes and stops are planned around where our students live. Tell us your area and we will confirm coverage." },
+    { title: "Pick-up & Drop Timings", desc: "Timings depend on your stop and are shared by the school office when transport is confirmed." },
+    { title: "Talk to the Office", desc: `Call ${school.phones.office.display} or ${school.phones.landline.display} for route, stop and fee details.` }
   ];
 
   const handleValidate = () => {
@@ -72,7 +66,7 @@ const Transport = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <h1 className="text-4xl sm:text-5xl font-display  mt-4">School Transportation</h1>
           <p className="text-slate-400 max-w-xl mx-auto text-sm sm:text-base">
-            Exploring safety parameters, detailed pickup routes, timings, and transportation inquiry feeds.
+            School bus service for students from Washim and nearby areas.
           </p>
         </div>
       </section>
@@ -87,7 +81,7 @@ const Transport = () => {
             {/* Safety details */}
             <div>
               <h2 className="text-2xl font-display font-black text-slate-900 border-l-4 border-brand-red pl-3 mb-6">
-                Transit Safety Mandates
+                Our School Bus Service
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {regulations.map((reg, idx) => (
@@ -99,34 +93,19 @@ const Transport = () => {
               </div>
             </div>
 
-            {/* Route Tables */}
-            <div>
-              <h2 className="text-2xl font-display font-black text-slate-900 border-l-4 border-brand-red pl-3 mb-6">
-                Active School Bus Routes
-              </h2>
-              <div className="bg-white border border-slate-100 rounded-2xl overflow-hidden shadow-sm">
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-sm text-slate-500">
-                    <thead className="text-xs text-slate-700 bg-slate-50 uppercase font-bold">
-                      <tr>
-                        <th className="px-6 py-4">Route ID</th>
-                        <th className="px-6 py-4">Route Name</th>
-                        <th className="px-6 py-4">Coverage Points</th>
-                        <th className="px-6 py-4">Schedules</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-200 text-xs font-semibold text-slate-700">
-                      {routes.map(r => (
-                        <tr key={r.id} className="hover:bg-slate-50">
-                          <td className="px-6 py-4 text-brand-red font-bold">{r.id}</td>
-                          <td className="px-6 py-4 font-display font-bold">{r.name}</td>
-                          <td className="px-6 py-4 leading-relaxed">{r.path}</td>
-                          <td className="px-6 py-4 text-slate-500">{r.timing}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+            {/* Contact CTA */}
+            <div className="bg-gradient-to-r from-brand-blue to-blue-900 text-white rounded-2xl p-8 shadow-md">
+              <h3 className="text-xl font-display font-black mb-2">Need transport for your child?</h3>
+              <p className="text-slate-300 text-sm mb-5">
+                Send us your area with the form, or call or WhatsApp the school office.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <a href={`tel:${school.phones.office.tel}`} className="inline-flex items-center justify-center bg-white text-brand-blue font-bold text-sm px-5 py-2.5 rounded-xl">
+                  Call {school.phones.office.display}
+                </a>
+                <a href={`https://wa.me/${school.whatsapp}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm px-5 py-2.5 rounded-xl">
+                  WhatsApp Us
+                </a>
               </div>
             </div>
 
@@ -196,9 +175,9 @@ const Transport = () => {
                       className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-xs text-slate-900 focus:outline-none focus:border-brand-blue focus:bg-white"
                     >
                       <option value="">Select Grade</option>
-                      <option value="Nursery">Nursery</option>
-                      <option value="Primary (I-V)">Primary (I-V)</option>
-                      <option value="Middle (VI-VIII)">Middle (VI-VIII)</option>
+                      <option value="Pre-Primary (Playgroup-Sr. KG)">Pre-Primary (Playgroup-Sr. KG)</option>
+                      <option value="Primary (I-IV)">Primary (I-IV)</option>
+                      <option value="Middle (V-VIII)">Middle (V-VIII)</option>
                       <option value="Secondary (IX-X)">Secondary (IX-X)</option>
                     </select>
                     {errors.grade && <span className="text-[10px] text-brand-red font-bold flex items-center mt-1"><AlertCircle className="w-3 h-3 mr-1" />{errors.grade}</span>}

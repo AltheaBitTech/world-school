@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Phone, Mail, Award, CheckSquare, PhoneCall, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import wslogo from '../assets/wslogo.png';
+import { school } from '../data/school';
 
 interface DropdownItem {
   name: string;
@@ -90,24 +91,23 @@ const Navbar = () => {
           >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-2 md:gap-0 text-[11px] md:text-xs font-semibold">
               <div className="flex items-center space-x-4 md:space-x-6">
-                <a href="tel:+919876543210" className="flex items-center space-x-1.5 text-brand-gold hover:text-white transition-colors">
+                <a href={`tel:${school.phones.office.tel}`} className="flex items-center space-x-1.5 text-brand-gold hover:text-white transition-colors">
                   <Phone className="w-3.5 h-3.5 text-brand-gold shrink-0" />
-                  <span>+91 98765 43210</span>
+                  <span>{school.phones.office.display}</span>
                 </a>
-                <a href="mailto:info@theworldschoolwashim.edu.in" className="flex items-center space-x-1.5 text-brand-gold hover:text-white transition-colors">
+                <a href={`mailto:${school.email}`} className="flex items-center space-x-1.5 text-brand-gold hover:text-white transition-colors">
                   <Mail className="w-3.5 h-3.5 text-brand-gold shrink-0" />
-                  <span className="hidden xs:inline">info@theworldschoolwashim.edu.in</span>
-                  <span className="xs:hidden">info@theworldschool...</span>
+                  <span>{school.email}</span>
                 </a>
               </div>
               
               <div className="flex items-center space-x-4">
                 <span className="flex items-center space-x-1 bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-full text-slate-300">
                   <Award className="w-3.5 h-3.5 text-brand-gold mr-1" />
-                  <span>CBSE Aff. No. 1130985</span>
+                  <span>CBSE Aff. No. {school.affiliationNo}</span>
                 </span>
                 <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider hidden sm:inline">
-                  Nursery to Grade X
+                  Playgroup to Grade X
                 </span>
               </div>
             </div>
@@ -317,11 +317,11 @@ const Navbar = () => {
                     <span>Apply Online</span>
                   </Link>
                   <a
-                    href="tel:+919876543210"
+                    href={`tel:${school.phones.office.tel}`}
                     className="flex items-center justify-center space-x-2 border border-slate-200 text-slate-700 py-3 rounded-xl font-bold text-center bg-slate-50 hover:bg-slate-100"
                   >
                     <PhoneCall className="w-5 h-5 text-brand-blue" />
-                    <span>Call Admissions Desk (+91 98765 43210)</span>
+                    <span>Call Admissions Desk ({school.phones.office.display})</span>
                   </a>
                 </div>
               </div>

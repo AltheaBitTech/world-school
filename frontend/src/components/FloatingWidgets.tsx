@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { MessageSquare, Phone, ChevronUp, Calendar } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { school } from '../data/school';
 
 const FloatingWidgets = () => {
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -19,7 +20,7 @@ const FloatingWidgets = () => {
   };
 
   // WhatsApp link with prefilled text
-  const whatsappUrl = "https://wa.me/919876543210?text=Hello%2C%20I%20would%20like%20information%20about%20admissions%20for%20my%20child%20at%20The%20World%20School%2C%20Washim.";
+  const whatsappUrl = `https://wa.me/${school.whatsapp}?text=Hello%2C%20I%20would%20like%20information%20about%20admissions%20for%20my%20child%20at%20The%20World%20School%2C%20Washim.`;
 
   return (
     <>
@@ -66,7 +67,7 @@ const FloatingWidgets = () => {
       {/* Sticky Mobile CTA Bottom Bar (ONLY visible on mobile <= 767px) */}
       <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-slate-950/95 backdrop-blur-md border-t border-slate-900 grid grid-cols-2 px-3 py-2.5 gap-3 shadow-2xl">
         <a
-          href="tel:+919876543210"
+          href={`tel:${school.phones.office.tel}`}
           className="flex items-center justify-center space-x-2 bg-slate-900 border border-slate-800 text-white py-3 px-4 rounded-xl font-bold text-sm active:scale-95 transition-transform"
         >
           <Phone className="w-4 h-4 text-brand-red animate-bounce" />

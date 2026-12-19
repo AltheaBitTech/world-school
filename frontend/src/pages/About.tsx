@@ -1,15 +1,20 @@
-import { Target, Compass, Heart, Award, Shield, Users, ChevronRight } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { Target, Compass, Heart, Award, Globe, ChevronRight, GraduationCap } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { staffMembers } from '../data/staff';
+import { school, faculty, facultyLabels, facultyCount } from '../data/school';
+
+type FacultyGroup = keyof typeof faculty;
 
 const About = () => {
   const values = [
-    { title: "Academic Excellence", desc: "Rigorous standards, smart conceptual teaching, and structured worksheets for board preparatives.", icon: Award },
-    { title: "Holistic Safety", desc: "24/7 CCTV vigilance, secure transport networks, and absolute student care.", icon: Shield },
-    { title: "Student Centricity", desc: "Classroom sizes capped at 25 for deep individual focus and student-teacher synergy.", icon: Users },
-    { title: "Value System", desc: "Cultivating respect, national integration, community awareness, and ethics.", icon: Heart }
+    { title: "Quality with Values", desc: "Quality CBSE education built on experiential learning, individual attention and strong values.", icon: Award },
+    { title: "Self-Discipline", desc: "Helping every Worldling build the habits, focus and responsibility that last a lifetime.", icon: Target },
+    { title: "Social Responsibility", desc: "Instilling patriotic and social values so students grow into responsible citizens.", icon: Heart },
+    { title: "Global Consciousness", desc: "Preparing global citizens for the 21st century with awareness of world cultures.", icon: Globe }
   ];
+  const [activeGroup, setActiveGroup] = useState<FacultyGroup>('PGT');
 
   return (
     <div className="pt-24 pb-16 bg-slate-50 min-h-screen">
@@ -31,7 +36,7 @@ const About = () => {
             transition={{ delay: 0.1 }}
             className="text-slate-400 max-w-xl mx-auto text-sm sm:text-base"
           >
-            Dedicated to creating globally minded, technology-aware, and responsible citizens since 2014 in Washim.
+            Washim's first-of-its-kind CBSE school, nurturing progressive, humble and well-cultured citizens since {school.founded}.
           </motion.p>
         </div>
       </section>
@@ -45,7 +50,7 @@ const About = () => {
             </div>
             <h3 className="text-2xl font-display font-bold text-slate-900 mb-3">Our Vision</h3>
             <p className="text-slate-600 text-sm leading-relaxed">
-              To be a global benchmark in early childhood and secondary learning, where children are empowered to cultivate logical competence, technological curiosity, and sound values, paving the way for lifelong success.
+              {school.vision}
             </p>
           </div>
 
@@ -55,9 +60,20 @@ const About = () => {
             </div>
             <h3 className="text-2xl font-display font-bold text-slate-900 mb-3">Our Mission</h3>
             <p className="text-slate-600 text-sm leading-relaxed">
-              To provide a vibrant, safe learning atmosphere under the CBSE guidelines, integrating robotics, digital classrooms, and physical sports, guided by experienced educators who value student safety and individual potential.
+              {school.mission}
             </p>
           </div>
+        </div>
+
+        <div className="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm text-slate-600 text-sm leading-relaxed space-y-4">
+          <h3 className="text-2xl font-display font-bold text-slate-900">Our Story</h3>
+          <p>
+            The World School was founded in {school.founded} in Washim, Maharashtra, beginning with pre-primary classes. Since then it has grown into a CBSE-affiliated school (Affiliation No. {school.affiliationNo}, School Code {school.schoolCode}) teaching children from {school.classes}.
+          </p>
+          <p>
+            We follow the CBSE pattern with an emphasis on experiential learning and individual attention, with one goal: to develop global citizens for the 21st century.
+          </p>
+          <p className="font-display font-bold text-brand-red text-base">"{school.tagline}"</p>
         </div>
       </section>
 
@@ -66,10 +82,8 @@ const About = () => {
         const isEven = idx % 2 === 0;
         const categoryLabel = 
           member.designation === 'Principal' 
-            ? 'Academic Leadership' 
-            : idx === 0 
-              ? 'Founding Message' 
-              : 'Operational Leadership';
+            ? "Principal's Message"
+            : "Director's Message";
               
         return (
           <section 
@@ -106,7 +120,7 @@ const About = () => {
                     {member.name}
                   </h2>
                   <p className="text-xs font-bold text-slate-500 uppercase tracking-widest">
-                    {member.designation} • {member.qualification} • {member.experience} Exp.
+                    {[member.designation, member.qualification, member.experience && `${member.experience} Exp.`].filter(Boolean).join(' • ')}
                   </p>
                   <div className="text-slate-600 text-sm leading-relaxed space-y-4 font-medium">
                     <p>
@@ -128,6 +142,62 @@ const About = () => {
           </section>
         );
       })}
+
+      {/* Faculty */}
+      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-10">
+          <span className="text-brand-blue font-bold text-xs uppercase tracking-widest block mb-2">Our Faculty</span>
+          <h2 className="text-3xl font-display font-black text-slate-900">{facultyCount} Dedicated Educators</h2>
+          <p className="text-slate-500 text-sm mt-2 max-w-md mx-auto">
+            Each faculty member is both a teacher and a scholar, led by our Principal, Mrs. Namrata R. Makwana.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap justify-center gap-3 mb-8">
+          {(Object.keys(faculty) as FacultyGroup[]).map((g) => (
+            <button
+              key={g}
+              onClick={() => setActiveGroup(g)}
+              className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider border transition-colors ${
+                activeGroup === g
+                  ? 'bg-brand-blue text-white border-brand-blue'
+                  : 'bg-white text-slate-600 border-slate-200 hover:border-brand-blue'
+              }`}
+            >
+              {g} · {faculty[g].length}
+            </button>
+          ))}
+        </div>
+
+        <p className="text-center text-slate-500 text-xs font-semibold uppercase tracking-widest mb-6">
+          {facultyLabels[activeGroup]}
+        </p>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeGroup}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"
+          >
+            {faculty[activeGroup].map((t) => (
+              <div key={t.name} className="bg-white border border-slate-100 rounded-xl px-4 py-3 flex items-center space-x-3 shadow-sm">
+                <div className="w-9 h-9 rounded-lg bg-brand-blue/5 text-brand-blue flex items-center justify-center shrink-0">
+                  <GraduationCap className="w-4 h-4" />
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-slate-800">{t.name}</p>
+                  <p className="text-[11px] text-slate-400 font-bold uppercase tracking-wider">
+                    {activeGroup}{t.qualification ? ` · ${t.qualification}` : ''}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </motion.div>
+        </AnimatePresence>
+      </section>
 
       {/* Core Values Grid */}
       <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 bg-white rounded-2xl border border-slate-100 shadow-sm mt-8">

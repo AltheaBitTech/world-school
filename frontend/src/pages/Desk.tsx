@@ -55,7 +55,9 @@ const Desk = () => {
                 </p>
 
                 {/* Attributes Grid */}
+                {(staff.qualification || staff.experience) && (
                 <div className="w-full space-y-4 border-t border-slate-100 pt-6">
+                  {staff.qualification && (
                   <div className="flex items-center space-x-3 text-left">
                     <div className="w-10 h-10 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center shrink-0">
                       <GraduationCap className="w-5 h-5" />
@@ -65,7 +67,9 @@ const Desk = () => {
                       <span className="text-sm font-semibold text-slate-800">{staff.qualification}</span>
                     </div>
                   </div>
+                  )}
 
+                  {staff.experience && (
                   <div className="flex items-center space-x-3 text-left">
                     <div className="w-10 h-10 rounded-xl bg-rose-50 text-brand-red flex items-center justify-center shrink-0">
                       <Briefcase className="w-5 h-5" />
@@ -75,7 +79,9 @@ const Desk = () => {
                       <span className="text-sm font-semibold text-slate-800">{staff.experience}</span>
                     </div>
                   </div>
+                  )}
                 </div>
+                )}
 
               </div>
             </motion.div>
@@ -91,17 +97,16 @@ const Desk = () => {
               className="bg-white rounded-3xl border border-slate-200/80 p-8 shadow-md"
             >
               <h2 className="text-xl font-display font-black text-slate-950 mb-6 relative inline-block">
-                Leadership Profile
+                {staff.designation === 'Principal' ? "Principal's Desk" : "Director's Desk"}
                 <span className="absolute -bottom-1.5 left-0 w-12 h-1 bg-brand-red rounded-full"></span>
               </h2>
               
               <div className="prose prose-slate text-slate-600 font-medium leading-relaxed text-base space-y-4">
-                <p>{staff.bio}</p>
-                <p>
-                  At The World School, Washim, our leadership team is dedicated to offering a highly safe, interactive, and modern academic environment. We strictly adhere to CBSE standards while integrating future-ready courses in IoT, robotics, and logical thinking.
-                </p>
-                <p>
-                  Feel free to reach out directly to coordinate school policies, administrative support, or individual feedback sessions.
+                {staff.message.map((para, i) => (
+                  <p key={i}>{para}</p>
+                ))}
+                <p className="font-display font-bold text-slate-900 not-italic pt-2">
+                  — {staff.name}, {staff.designation}
                 </p>
               </div>
             </motion.div>
@@ -151,7 +156,7 @@ const Desk = () => {
                 </div>
 
                 <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
-                  <span className="font-medium">Office Hours: 9:00 AM - 3:00 PM (Mon-Sat)</span>
+                  <span className="font-medium">Please call ahead to schedule a meeting.</span>
                   <Link
                     to="/contact"
                     className="inline-flex items-center space-x-1.5 text-brand-red font-bold hover:text-red-400 transition-colors uppercase tracking-wider"

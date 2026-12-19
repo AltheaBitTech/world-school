@@ -1,73 +1,61 @@
-import { Tv, Cpu, HelpCircle, BookOpen, Library, Flame, Activity, ShieldCheck, HeartPulse, UserCheck, Bus } from 'lucide-react';
+import { Tv, Monitor, FlaskConical, Calculator, Library, Music, Droplets, Bus, Film } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const Facilities = () => {
   const facilityList = [
     {
-      name: "Smart Classrooms",
-      desc: "Every room has internet-enabled interactive displays, digital projector systems, and ergonomic seating arrangements. Visual instruction turns abstract theories into memorable concepts.",
+      name: "Digital Class Room",
+      desc: "Classrooms equipped with digital teaching aids, so lessons become visual, interactive and easier to remember.",
       icon: Tv,
       color: "text-blue-600 bg-blue-50 border-blue-100"
     },
     {
-      name: "Robotics Lab",
-      desc: "Featuring STEM modular toolkits, IoT sensors, microcontrollers, and computing workstations. Students code simple automation models and logical machinery.",
-      icon: Cpu,
+      name: "Audio-Video Hall",
+      desc: "A dedicated hall for audio-visual sessions, presentations, assemblies and school programmes.",
+      icon: Film,
       color: "text-purple-600 bg-purple-50 border-purple-100"
     },
     {
       name: "Computer Lab",
-      desc: "High-speed workstations with software tools supporting scratch programming, basic application development, office suites, and creative drafting labs.",
-      icon: HelpCircle,
+      desc: "A computer lab where students learn computer skills hands-on, from basics to applications.",
+      icon: Monitor,
       color: "text-sky-500 bg-sky-50 border-sky-100"
     },
     {
-      name: "Science Labs",
-      desc: "Specialized platforms for physics, chemistry, and biology tasks. Full safety apparatus, clean ventilation hoods, and glass-view observation boards.",
-      icon: BookOpen,
+      name: "Science Lab",
+      desc: "Practical experiments help students understand science concepts through experiential learning.",
+      icon: FlaskConical,
       color: "text-emerald-600 bg-emerald-50 border-emerald-100"
     },
     {
-      name: "Digital Library",
-      desc: "Over 5,000 reference books, encyclopedias, children literature classics, national science journals, and individual tablet setups for digital database reading.",
+      name: "Math Lab",
+      desc: "Models and activities that make mathematical ideas concrete and build problem-solving skills.",
+      icon: Calculator,
+      color: "text-indigo-600 bg-indigo-50 border-indigo-100"
+    },
+    {
+      name: "Dance & Yoga Hall",
+      desc: "A dedicated space for dance, yoga and fitness activities that support students' overall development.",
+      icon: Music,
+      color: "text-rose-600 bg-rose-50 border-rose-100"
+    },
+    {
+      name: "Library",
+      desc: "A school library with books and reference material that encourages a lifelong reading habit.",
       icon: Library,
       color: "text-amber-600 bg-amber-50 border-amber-100"
     },
     {
-      name: "Sports Ground",
-      desc: "Vast outdoor turf for volleyball, basketball training, and professional athletic lanes. Guides lead structured training sessions for school teams.",
-      icon: Flame,
-      color: "text-rose-600 bg-rose-50 border-rose-100"
-    },
-    {
-      name: "Indoor Games Arena",
-      desc: "Equipped with table tennis layouts, international standard carrom sets, chess tables, and developmental board setups supporting strategic logic.",
-      icon: Activity,
+      name: "Purified Drinking Water",
+      desc: "Clean, purified drinking water is available for all students and staff on campus.",
+      icon: Droplets,
       color: "text-teal-600 bg-teal-50 border-teal-100"
     },
     {
-      name: "Secure School Bus Network",
-      desc: "Full school buses tracking via centralized GPS grids. Attendant support, verified license drivers, speed governors, and CCTV cameras are standard.",
+      name: "School Bus",
+      desc: "School buses bring students to and from school from Washim and nearby areas.",
       icon: Bus,
       color: "text-orange-600 bg-orange-50 border-orange-100"
-    },
-    {
-      name: "CCTV Security",
-      desc: "Complete 24/7 coverage of all entrances, corridors, open playgrounds, and common lobbies. Central control panel manned by trained security guards.",
-      icon: ShieldCheck,
-      color: "text-indigo-600 bg-indigo-50 border-indigo-100"
-    },
-    {
-      name: "Medical Room",
-      desc: "First-aid supplies, rest beds, temperature monitoring tools, and tie-ups with Washim emergency care clinics. Fully qualified nurse on board during hours.",
-      icon: HeartPulse,
-      color: "text-red-650 bg-red-50 border-red-100"
-    },
-    {
-      name: "Activity Room",
-      desc: "Specialized room for pre-primary section featuring learning widgets, building blocks, musical instrument arrays, and puppet stages for storytelling.",
-      icon: UserCheck,
-      color: "text-fuchsia-600 bg-fuchsia-50 border-fuchsia-100"
     }
   ];
 
@@ -80,7 +68,7 @@ const Facilities = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <h1 className="text-4xl sm:text-5xl font-display font-black mb-4 mt-4">School Facilities</h1>
           <p className="text-slate-400 max-w-xl mx-auto text-sm sm:text-base">
-            Exploring the infrastructural support we deploy to assist child safety, technological growth, and comfort.
+            The facilities that support learning, activity and well-being on our campus.
           </p>
         </div>
       </section>
@@ -102,7 +90,7 @@ const Facilities = () => {
               </div>
               <div className="text-xs font-bold text-slate-400 border-t border-slate-50 pt-4 flex items-center justify-between">
                 <span>The World School</span>
-                <span className="text-brand-red">● Modern Campus</span>
+                <span className="text-brand-red">● Our Campus</span>
               </div>
             </div>
           ))}
@@ -115,14 +103,14 @@ const Facilities = () => {
             <span className="text-brand-gold text-xs font-bold uppercase tracking-widest block">Safe Transport</span>
             <h3 className="text-2xl md:text-3xl font-display font-black">Is Transport Available to Your Area?</h3>
             <p className="text-slate-300 text-sm leading-relaxed">
-              We cover all locations in Washim city, and run scheduled trips to nearby towns. Read detailed schedules, map lines, and bus policies.
+              Our school buses serve students from Washim and nearby areas. Find out how to check routes and stops for your locality.
             </p>
             <div className="pt-2">
               <Link
                 to="/transport"
                 className="inline-flex bg-white hover:bg-slate-50 text-brand-blue font-bold text-sm px-6 py-3 rounded-xl shadow-md transition-all active:scale-95 cursor-pointer"
               >
-                Check Bus Routes & Schedules
+                Transport Details
               </Link>
             </div>
           </div>

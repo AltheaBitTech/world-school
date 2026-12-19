@@ -1,27 +1,27 @@
-import { Cpu, Calendar, FileText, ChevronRight } from 'lucide-react';
+import { Music, Calendar, FileText, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const Academics = () => {
   const sections = [
     {
-      title: "Pre-Primary Section (Nursery, LKG, UKG)",
-      desc: "Fostering motor coordination, early phonics, sensory tasks, and cognitive reasoning. We leverage play-based learning and activity rooms.",
-      subjects: "Phonics, Basic Numeracy, Storytelling, Creative Art, Environmental Awareness"
+      title: "Pre-Primary Section (Playgroup to Sr. KG)",
+      desc: "Where The World School began in 2010. Play-based, experiential learning builds early language, numeracy, motor skills and confidence.",
+      subjects: "Phonics, Early Numeracy, Storytelling, Art & Craft, Rhymes, Dance & Movement"
     },
     {
-      title: "Primary Section (Grade I to V)",
-      desc: "Constructing strong foundations in languages, basic math, and environmental studies. Smart boards are integrated to present animated science tasks.",
-      subjects: "English, Hindi, Mathematics, Environmental Studies (EVS), ICT (Computers), Art & Craft"
+      title: "Primary Section (Grade I to IV)",
+      desc: "Strong foundations in languages, mathematics and environmental studies, taught in digital classrooms with individual attention.",
+      subjects: "English, Hindi, Marathi, Mathematics, Environmental Studies (EVS), Computers, Art & Craft"
     },
     {
-      title: "Middle School (Grade VI to VIII)",
-      desc: "Transitioning students into complex science lab work, secondary languages, and logical robotics modules. Special emphasis on building writing stamina.",
-      subjects: "English, Science (Physics/Chemistry/Biology), Social Science, Maths, Sanskrit/Marathi, Robotics, Coding"
+      title: "Middle School (Grade V to VIII)",
+      desc: "Concepts come alive through the science and math labs, with growing emphasis on reading, writing and independent thinking.",
+      subjects: "English, Hindi, Marathi/Sanskrit, Mathematics, Science, Social Science, Computers"
     },
     {
       title: "Secondary Section (Grade IX & X)",
-      desc: "CBSE board preparatory stages. Specialized chemistry, physics, and biology practical assignments. Rigid weekly test calendars and mock board series.",
-      subjects: "English Communicative, Mathematics Standard/Basic, Science, Social Science, Hindi/Sanskrit, Computer Applications"
+      desc: "Focused preparation for the CBSE Class X board examinations, with regular practice, lab work and guidance from experienced subject teachers.",
+      subjects: "English, Hindi/Sanskrit, Mathematics, Science, Social Science, Information Technology"
     }
   ];
 
@@ -34,7 +34,7 @@ const Academics = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <h1 className="text-4xl sm:text-5xl font-display font-black mb-4">Academic Programs</h1>
           <p className="text-slate-400 max-w-xl mx-auto text-sm sm:text-base">
-            Detailed details of curriculum, co-curricular lists, exam timelines, and syllabus templates.
+            CBSE curriculum from Playgroup to Grade X, built on experiential learning and individual attention.
           </p>
         </div>
       </section>
@@ -65,12 +65,12 @@ const Academics = () => {
               <div className="absolute top-0 right-0 w-48 h-48 bg-brand-red/10 rounded-full blur-2xl"></div>
               <div className="relative z-10 space-y-4">
                 <div className="flex items-center space-x-3 text-brand-gold">
-                  <Cpu className="w-6 h-6 animate-spin-slow" />
-                  <span className="font-bold text-xs uppercase tracking-widest">STEM Education</span>
+                  <Music className="w-6 h-6" />
+                  <span className="font-bold text-xs uppercase tracking-widest">Beyond the Classroom</span>
                 </div>
-                <h3 className="text-2xl font-display font-black">Integrated Robotics & Coding</h3>
+                <h3 className="text-2xl font-display font-black">Activities & Values</h3>
                 <p className="text-slate-300 text-sm leading-relaxed">
-                  Every student from Grade IV upwards receives hands-on training in basic circuitry, Arduino coding, IoT prototyping, and sensor logic. We combine coding tools to build analytical minds ready for technological sciences.
+                  Our dance & yoga hall, audio-video hall, computer lab and library give students room to grow beyond textbooks. Our students have won gold in kick boxing and SOF Olympiads. Throughout, we instil self-discipline, social responsibility and global consciousness.
                 </p>
               </div>
             </div>
@@ -94,8 +94,8 @@ const Academics = () => {
                   <span className="text-slate-800 text-sm block mt-0.5">Periodic Assessment-II & Annual Examinations</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block uppercase">Vacations Schedule</span>
-                  <span className="text-slate-800 text-sm block mt-0.5">Diwali Break (14 Days) • Summer Break (45 Days)</span>
+                  <span className="text-slate-400 block uppercase">Board Examinations</span>
+                  <span className="text-slate-800 text-sm block mt-0.5">CBSE Class X (as per the CBSE schedule)</span>
                 </div>
               </div>
             </div>
@@ -107,28 +107,25 @@ const Academics = () => {
                 <h4 className="font-display font-bold text-base">Download Resources</h4>
               </div>
               <p className="text-slate-500 text-xs leading-relaxed mb-4">
-                Click below to download syllabus formats, school pamphlets, or school calendars.
+                Download the admission form and the school's CBSE mandatory public disclosure.
               </p>
               <div className="space-y-3">
                 <a
-                  href="#"
+                  href="/AdmissionForm.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-100 text-xs font-bold text-slate-700 transition-colors"
                 >
-                  <span>School Prospectus 2026-27 (PDF)</span>
+                  <span>Admission Form (PDF)</span>
                   <ChevronRight className="w-4 h-4 text-slate-400" />
                 </a>
                 <a
-                  href="#"
+                  href="https://www.theworldschoolwashim.com/assets/mandatory/mandatory-Public-disclosure.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-100 text-xs font-bold text-slate-700 transition-colors"
                 >
-                  <span>CBSE Board Calendar (PDF)</span>
-                  <ChevronRight className="w-4 h-4 text-slate-400" />
-                </a>
-                <a
-                  href="#"
-                  className="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-100 text-xs font-bold text-slate-700 transition-colors"
-                >
-                  <span>Nursery Syllabus Structure (PDF)</span>
+                  <span>Mandatory Public Disclosure (PDF)</span>
                   <ChevronRight className="w-4 h-4 text-slate-400" />
                 </a>
               </div>
@@ -136,9 +133,9 @@ const Academics = () => {
 
             {/* Call to action */}
             <div className="bg-gradient-to-r from-brand-red to-rose-600 text-white p-6 rounded-2xl shadow-lg shadow-brand-red/10 text-center">
-              <h4 className="font-display font-bold text-lg mb-2">Admissions Open 2026-27</h4>
+              <h4 className="font-display font-bold text-lg mb-2">Admissions Open</h4>
               <p className="text-white/80 text-xs mb-4">
-                Book a physical counseling slot for direct information.
+                Fees for 2025-26 start at ₹23,700 per year. See the full fee structure.
               </p>
               <Link
                 to="/admissions"

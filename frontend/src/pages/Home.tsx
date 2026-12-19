@@ -5,7 +5,6 @@ import {
   Sparkles,
   ArrowRight,
   ShieldCheck,
-  Trophy,
   BookOpen,
   Play,
   X,
@@ -18,12 +17,16 @@ import {
   GraduationCap,
   Bus,
   Library,
-  Flame,
+  Music,
+  Calculator,
+  Monitor,
   Mail,
   Phone,
   ArrowUpRight
 } from 'lucide-react';
 import { staffMembers } from '../data/staff';
+import VideoSection from '../components/VideoSection';
+import { school, awards, facultyCount, facilityNames, fees, feeYear, admissionFee } from '../data/school';
 
 
 const SLIDE_DURATION = 6000;
@@ -32,15 +35,15 @@ const HERO_BANNERS = [
   {
     url: '/school_campus_front.png',
     tag: 'Our Campus',
-    title: 'State-of-the-Art Infrastructure',
-    desc: 'Lush green academic campus in Washim designed for safety and visual learning.',
+    title: 'A CBSE School Since 2010',
+    desc: 'Our campus on Sonkhas Road, Lakhala, Washim: the first of its kind school in Washim.',
     position: 'center 70%',
   },
   {
     url: '/school_classroom.png',
     tag: 'Academics',
-    title: 'Digital Smart Classrooms',
-    desc: 'Modern interactive visual boards and individual guidance setups for students.',
+    title: 'Digital Classrooms',
+    desc: 'Experiential learning with digital classrooms and individual attention for every student.',
     position: 'center 45%',
   },
 ];
@@ -88,86 +91,75 @@ const Home = () => {
   }, []);
 
   const heroHighlights = [
-    { label: 'Smart Classrooms', icon: Tv },
-    { label: 'Robotics & Coding', icon: Cpu },
-    { label: 'Advanced Sports Arena', icon: Trophy },
-    { label: 'GPS Secured Transit', icon: Bus },
+    { label: 'Digital Classrooms', icon: Tv },
+    { label: 'Science & Math Labs', icon: Calculator },
+    { label: 'Dance & Yoga Hall', icon: Music },
+    { label: 'School Bus', icon: Bus },
   ];
 
   const stats = [
-    { label: 'Board Result Rate', value: '100%', icon: Trophy },
-    { label: 'Years of Excellence', value: '12+', icon: Sparkles },
-    { label: 'Experienced Mentors', value: '45%', icon: GraduationCap },
-    { label: 'Modern Laboratories', value: '6+', icon: Cpu },
+    { label: 'Established', value: String(school.founded), icon: Sparkles },
+    { label: 'Teaching Staff', value: `${facultyCount}`, icon: GraduationCap },
+    { label: 'Campus Facilities', value: String(facilityNames.length), icon: Cpu },
+    { label: 'Playgroup to', value: 'Grade X', icon: BookOpen },
   ];
 
   const highlights = [
     {
-      title: "Is My Child Safe?",
-      desc: "Our campus has 24/7 CCTV monitoring, trained security personnel, strict gate check-ins, and double-verified tracking for school buses.",
+      title: "Education With Values",
+      desc: "We believe in \"Education for life, not just for degrees.\" Alongside academics we instil self-discipline, social responsibility and patriotic values.",
       icon: ShieldCheck,
       color: "from-emerald-500/20 to-teal-500/10 text-emerald-600"
     },
     {
       title: "Why Choose Our Curriculum?",
-      desc: "Our CBSE-affiliated curriculum blends robotics, smart classroom learning, and active sports to build logic, creativity, and leadership.",
+      desc: "We follow the CBSE pattern with experiential learning and individual attention, aiming to develop global citizens for the 21st century.",
       icon: Compass,
       color: "from-blue-500/20 to-indigo-500/10 text-blue-600"
     },
     {
       title: "What Facilities Are Available?",
-      desc: "Equipped with specialized physics, chemistry, biology, computer labs, an advanced robotics hub, indoor sports arenas, and a digital library.",
+      desc: "Digital classrooms, an audio-video hall, computer, science and math labs, a library, a dance & yoga hall, purified drinking water and school buses.",
       icon: Cpu,
       color: "from-amber-500/20 to-orange-500/10 text-amber-600"
     }
   ];
 
   const facilities = [
-    { name: 'Smart Classrooms', desc: 'Digital interactive boards for visual learning.', icon: Tv },
-    { name: 'Robotics Lab', desc: 'Hands-on training in coding, IoT, and AI logic.', icon: Cpu },
-    { name: 'Science Labs', desc: 'Fully equipped physics, chemistry, and biology setups.', icon: BookOpen },
-    { name: 'Digital Library', desc: 'A vast repository of reference books and digital assets.', icon: Library },
-    { name: 'Sports Ground', desc: 'Volleyball, basketball, and professional athletic track.', icon: Flame },
-    { name: 'School Bus Network', desc: 'GPS-enabled and CCTV-secured transportation.', icon: Bus }
+    { name: 'Digital Class Rooms', desc: 'Digital teaching aids that make concepts visual and memorable.', icon: Tv },
+    { name: 'Computer Lab', desc: 'Hands-on computer training for every grade.', icon: Monitor },
+    { name: 'Science & Math Labs', desc: 'Practical, experiential learning of science and mathematics.', icon: Calculator },
+    { name: 'Library', desc: 'Books and reference material to build a reading habit.', icon: Library },
+    { name: 'Dance & Yoga Hall', desc: 'A dedicated space for dance, yoga and fitness.', icon: Music },
+    { name: 'School Bus', desc: 'School bus service for students from Washim and nearby areas.', icon: Bus }
   ];
+
+  const lowestFee = Math.min(...fees.map((f) => f.total.total)).toLocaleString('en-IN');
+  const highestFee = Math.max(...fees.map((f) => f.total.total)).toLocaleString('en-IN');
 
   const faqData = [
     {
-      q: "What are the school timings for Nursery and Grade classes?",
-      a: "Pre-primary section (Nursery, LKG, UKG) operates from 8:30 AM to 12:30 PM. Grades I to X run from 7:55 AM to 2:10 PM, Monday through Saturday. Second Saturdays are holidays."
+      q: "Is The World School affiliated with CBSE?",
+      a: `Yes. The World School, Washim is affiliated with CBSE (Affiliation No. ${school.affiliationNo}, School Code ${school.schoolCode}).`
     },
     {
-      q: "How does the admission process work for the academic year 2026-27?",
-      a: "Admissions begin by filling the Inquiry Form online or visiting the campus counselor. Post counselling, parents complete document verification and submit a basic assessment before finalizing fees."
+      q: "Which classes does the school offer?",
+      a: "We teach from Playgroup and Sr. KG through Grade X, in four sections: Pre-Primary, Primary (I–IV), Middle (V–VIII) and Secondary (IX–X)."
     },
     {
-      q: "Is school transport available for all areas in and around Washim?",
-      a: "Yes. The World School operates a comprehensive fleet of modern buses spanning all major areas of Washim city and neighboring localities. Every bus has GPS tracking and a female attendant."
+      q: `What is the fee structure for ${feeYear}?`,
+      a: `Annual fees range from ₹${lowestFee} (Playgroup – Sr. KG) to ₹${highestFee} (Grade IX – X), payable in two installments. A one-time admission fee of ₹${admissionFee.toLocaleString('en-IN')} applies to new admissions only. See the Admissions page for the full breakdown.`
     },
     {
-      q: "What is the teacher-to-student ratio at the school?",
-      a: "To ensure personalized attention, we maintain a strict ratio of 1:25. This lets teachers customize instruction, run interactive micro-activities, and build close mentorship."
+      q: "Is school transport available?",
+      a: `Yes, the school runs school buses. Please call the office on ${school.phones.office.display} for route and stop details.`
     },
     {
-      q: "Are co-curricular programs like robotics and sports compulsory?",
-      a: "We believe in holistic growth. While academics are central, co-curricular programs (robotics training, physical fitness, art, and public speaking) are woven into the weekly timetable to foster critical life skills."
+      q: "How can I contact the school?",
+      a: `Call ${school.phones.landline.display} or ${school.phones.office.display}, email ${school.email}, or visit us at ${school.address.full}.`
     }
   ];
 
-  const testimonials = [
-    {
-      quote: "The academic standards at The World School are remarkable. But what really sets them apart is their focus on safety and values. My daughter loves the robotics sessions and has grown so confident.",
-      author: "Mrs. Sunita Deshmukh",
-      role: "Parent of Grade VI Student",
-      rating: 5
-    },
-    {
-      quote: "Our child transitioned from a school in Pune to Washim, and we were worried about the curriculum change. The smart classrooms, cooperative teachers, and excellent sports facilities exceeded our expectations.",
-      author: "Mr. Rajesh Wankhede",
-      role: "Parent of Grade VIII Student",
-      rating: 5
-    }
-  ];
 
   return (
     <div className="flex flex-col overflow-x-hidden">
@@ -236,7 +228,7 @@ const Home = () => {
                 className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md border border-white/20 text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest shadow-lg"
               >
                 <Sparkles className="w-4 h-4 text-brand-gold" />
-                <span>Admissions Open 2026-27</span>
+                <span>Admissions Open</span>
                 <span className="relative flex w-2 h-2 ml-1">
                   <span className="absolute inline-flex w-full h-full rounded-full bg-emerald-400 opacity-75 animate-ping"></span>
                   <span className="relative inline-flex w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -264,7 +256,7 @@ const Home = () => {
                 transition={{ duration: 0.5, delay: 0.2 }}
                 className="text-lg sm:text-xl font-display font-bold text-white/90"
               >
-                CBSE Affiliated • Nursery to Grade X
+                CBSE Affiliated • Playgroup to Grade X
               </motion.p>
 
               <motion.p
@@ -273,7 +265,7 @@ const Home = () => {
                 transition={{ duration: 0.5, delay: 0.25 }}
                 className="text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed font-medium"
               >
-                Equipping young students with critical reasoning, advanced robotics skills, co-curricular arts, and a safe learning campus.
+                Quality education with values since {school.founded}. We nurture "The Worldlings" to be progressive, humble, patriotic and well-cultured citizens.
               </motion.p>
 
               {/* Highlight chips */}
@@ -325,8 +317,8 @@ const Home = () => {
                 className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] font-bold text-slate-300/80 uppercase tracking-widest pt-2"
               >
                 <span className="flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />CBSE Affiliation</span>
-                <span className="flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />1:25 Ratio</span>
-                <span className="flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />24/7 Security</span>
+                <span className="flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />Aff. No. {school.affiliationNo}</span>
+                <span className="flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />Since {school.founded}</span>
               </motion.div>
             </div>
 
@@ -501,7 +493,7 @@ const Home = () => {
                     <div className="w-6 h-6 rounded-full bg-gradient-to-br from-brand-gold to-amber-600 flex items-center justify-center shadow-inner">
                       <GraduationCap className="w-3.5 h-3.5 text-white" />
                     </div>
-                    <span className="text-white text-[11px] font-black uppercase tracking-wider">ESTD 2014</span>
+                    <span className="text-white text-[11px] font-black uppercase tracking-wider">ESTD {school.founded}</span>
                   </div>
 
                   {/* Verified pill */}
@@ -513,13 +505,13 @@ const Home = () => {
 
                 {/* Floating left stat */}
                 <div className="absolute left-5 top-1/2 -translate-y-1/2 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-3 py-3 text-center shadow-lg">
-                  <p className="text-white font-black text-lg leading-none">100%</p>
-                  <p className="text-white/70 text-[9px] font-bold uppercase tracking-wider mt-1">Board<br/>Results</p>
+                  <p className="text-white font-black text-lg leading-none">{facultyCount}</p>
+                  <p className="text-white/70 text-[9px] font-bold uppercase tracking-wider mt-1">Expert<br/>Teachers</p>
                 </div>
 
                 {/* Floating right stat */}
                 <div className="absolute right-5 top-1/2 -translate-y-1/2 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-3 py-3 text-center shadow-lg">
-                  <p className="text-white font-black text-lg leading-none">12+</p>
+                  <p className="text-white font-black text-lg leading-none">{new Date().getFullYear() - school.founded}+</p>
                   <p className="text-white/70 text-[9px] font-bold uppercase tracking-wider mt-1">Years<br/>Trust</p>
                 </div>
 
@@ -533,18 +525,13 @@ const Home = () => {
                       <div className="flex-1 min-w-0">
                         <p className="text-white font-display font-black text-sm leading-tight">CBSE Affiliation Code</p>
                         <p className="text-slate-400 text-[10px] mt-0.5">📍 Washim, Maharashtra</p>
-                        <div className="flex items-center space-x-0.5 mt-1.5">
-                          {[...Array(5)].map((_, i) => (
-                            <span key={i} className="text-brand-gold text-[11px]">★</span>
-                          ))}
-                          <span className="text-slate-400 text-[9px] ml-1 font-semibold">Top Rated</span>
-                        </div>
+                        <p className="text-slate-400 text-[10px] mt-1 font-semibold">School Code {school.schoolCode}</p>
                       </div>
 
                       <div className="shrink-0 text-center">
                         <div className="bg-gradient-to-b from-brand-red to-rose-800 text-white font-black px-3.5 py-2.5 rounded-xl shadow-lg shadow-brand-red/40 leading-tight border border-white/10">
                           <p className="text-[9px] uppercase tracking-widest opacity-70">Aff. No.</p>
-                          <p className="text-xs mt-0.5 tracking-wide">1130985</p>
+                          <p className="text-xs mt-0.5 tracking-wide">{school.affiliationNo}</p>
                         </div>
                       </div>
                     </div>
@@ -563,22 +550,22 @@ const Home = () => {
                 A Visionary School Nurturing Future Global Leaders
               </h2>
               <p className="text-slate-600 text-base leading-relaxed">
-                At The World School, Washim, we believe education goes beyond standard textbooks. We strive to instill values, encourage analytical curiosity, and prepare students to face global challenges. Under our CBSE curriculum model, our classrooms leverage smart boards, digital learning tools, and robotics instruction.
+                At The World School, Washim, we believe education goes beyond standard textbooks. We strive to instill values, encourage analytical curiosity, and prepare students to face global challenges. Founded in 2010, we follow the CBSE pattern with experiential learning and individual attention, so that every child grows into a confident global citizen.
               </p>
 
               {/* Director Block */}
               <div className="border border-slate-200 bg-slate-50 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-4">
                 <img
                   src="/Pankaj-Bajad-D.jpg"
-                  alt="Director"
+                  alt="Mr. Pankaj W. Bajad, Director"
                   className="w-14 h-14 rounded-full object-cover object-top shrink-0 border-2 border-white shadow"
                 />
                 <div>
                   <blockquote className="text-slate-700 italic text-sm mb-1.5 font-medium leading-relaxed">
-                    "We do not teach subjects; we inspire learners. Our mission is to guide student potential to its absolute peak."
+                    "Our aim is to nurture the leaders of tomorrow, giving every student the development and opportunities they need to thrive."
                   </blockquote>
                   <p className="text-xs font-black text-brand-blue">
-                    Director. Pankaj Bajad <span className="text-slate-500 font-normal">• Founder & Director (M.Tech, 18 Years Exp)</span>
+                    Mr. Pankaj W. Bajad <span className="text-slate-500 font-normal">• Director</span>
                   </p>
                 </div>
               </div>
@@ -609,7 +596,7 @@ const Home = () => {
               Modern Infrastructure for Modern Learners
             </h2>
             <p className="text-slate-500 text-sm mt-3 max-w-xl mx-auto">
-              Our campus features premium facilities engineered to assist interactive learning and co-curricular projects.
+              Our campus offers the facilities children need to learn by doing, inside and outside the classroom.
             </p>
           </div>
 
@@ -644,6 +631,9 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Campus Videos (YouTube) */}
+      <VideoSection />
+
       {/* 5. Trust-building/Achievements Bar */}
       <section className="py-20 bg-slate-950 text-white relative overflow-hidden">
         {/* Glow */}
@@ -659,14 +649,14 @@ const Home = () => {
                 Delivering Excellence, Winning Trust
               </h2>
               <p className="text-slate-400 text-sm leading-relaxed">
-                We believe results speak louder than claims. Our academic board aggregates top CBSE standings, Olympiad rankings, and regional sports trophies annually.
+                Our students and school have been recognised for academics and sports, in Washim and across Maharashtra.
               </p>
               <div className="pt-4">
                 <Link
                   to="/achievements"
                   className="inline-flex items-center space-x-2 text-brand-gold font-bold hover:text-amber-500 transition-colors text-sm"
                 >
-                  <span>View Student Success Stories</span>
+                  <span>View All Achievements</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -674,10 +664,8 @@ const Home = () => {
 
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
               {[
-                { title: "CBSE Board Results", desc: "Highest score of 98.4% with all students passing in First Division.", metric: "100% Passes" },
-                { title: "Science Olympiad", desc: "4 state-level rankers with gold medallions in National Olympiad.", metric: "State Ranks" },
-                { title: "District Sports Meet", desc: "Champions in Under-14 Volleyball & District Chess championship.", metric: "Gold Medals" },
-                { title: "Robotics Exhibition", desc: "First prize at regional innovative STEM prototyping contest.", metric: "1st Position" }
+                ...awards.map((a) => ({ title: a.title, desc: `${a.desc} (${a.place})`, metric: `${a.category} · ${a.date}` })),
+                { title: "CBSE Affiliated", desc: `Affiliation No. ${school.affiliationNo}, School Code ${school.schoolCode}. Serving Washim since ${school.founded}.`, metric: `Est. ${school.founded}` }
               ].map((item, idx) => (
                 <div key={idx} className="bg-white/5 border border-white/10 p-6 rounded-2xl hover:bg-white/10 transition-all duration-300">
                   <span className="text-brand-gold text-xs font-bold uppercase tracking-wider block mb-2">{item.metric}</span>
@@ -701,7 +689,7 @@ const Home = () => {
               People Behind The School
             </h2>
             <p className="text-slate-500 text-sm mt-3 max-w-xl mx-auto">
-              Meet the visionary educators and operational administrators guiding our students toward global horizons.
+              Meet the Directors and Principal who lead The World School, Washim.
             </p>
           </div>
 
@@ -720,11 +708,13 @@ const Home = () => {
                       alt={member.name}
                       className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-                      <span className="text-white text-xs font-bold bg-brand-blue px-2.5 py-1 rounded-md">
-                        {member.qualification}
-                      </span>
-                    </div>
+                    {member.qualification && (
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <span className="text-white text-xs font-bold bg-brand-blue px-2.5 py-1 rounded-md">
+                          {member.qualification}
+                        </span>
+                      </div>
+                    )}
                   </div>
 
                   {/* Text details */}
@@ -770,70 +760,26 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 6. Testimonials Section */}
-      <section className="py-10 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <span className="text-brand-red font-extrabold text-xs uppercase tracking-widest bg-brand-red/5 px-3.5 py-1.5 rounded-full">
-              Testimonials
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-display font-black text-slate-950 mt-4">
-              What Parents Say About Us
-            </h2>
-            <p className="text-slate-500 text-sm mt-3 max-w-xl mx-auto">
-              Read authentic feedback from parents about the educational quality, teacher attention, and growth here.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {testimonials.map((t, idx) => (
-              <div
-                key={idx}
-                className="bg-slate-50 border border-slate-100 p-8 rounded-2xl relative shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center space-x-1 mb-4">
-                    {[...Array(t.rating)].map((_, i) => (
-                      <span key={i} className="text-brand-gold text-lg">★</span>
-                    ))}
-                  </div>
-                  <p className="text-slate-600 text-sm italic leading-relaxed mb-6 font-medium">
-                    "{t.quote}"
-                  </p>
-                </div>
-                <div className="border-t border-slate-200/60 pt-4 flex justify-between items-center">
-                  <div>
-                    <h4 className="text-sm font-bold text-slate-900">{t.author}</h4>
-                    <p className="text-xs text-slate-500 font-semibold">{t.role}</p>
-                  </div>
-                  <span className="text-brand-red text-xs font-bold bg-brand-red/10 px-2.5 py-1 rounded-full uppercase">Verified</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. Upcoming Events / Dynamic Calendar */}
+      {/* 6. Milestones & News */}
       <section className="py-20 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             <div className="lg:col-span-4 space-y-4">
               <span className="text-brand-blue font-extrabold text-xs uppercase tracking-widest bg-brand-blue/5 px-3.5 py-1.5 rounded-full">
-                Calendar & News
+                Milestones & News
               </span>
               <h2 className="text-3xl font-display font-black text-slate-950">
-                School Events & Important Notices
+                Our Journey So Far
               </h2>
               <p className="text-slate-500 text-sm leading-relaxed">
-                Stay updated with the latest workshops, exam schedules, holidays, and active camp events.
+                Key moments in our school's story. Follow our Facebook and YouTube pages for the latest notices and event photos.
               </p>
               <div className="pt-4">
                 <Link
                   to="/events"
                   className="inline-flex items-center space-x-2 text-brand-red font-bold hover:text-red-700 transition-colors text-sm"
                 >
-                  <span>View Complete School Calendar</span>
+                  <span>View Events & Updates</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -841,10 +787,8 @@ const Home = () => {
 
             <div className="lg:col-span-8 space-y-4">
               {[
-                { date: "July 04, 2026", title: "First Parent-Teacher Meeting (PTM)", tag: "Meeting", tagColor: "bg-amber-100 text-amber-700" },
-                { date: "July 15, 2026", title: "Inter-House Robotics Hackathon", tag: "Competition", tagColor: "bg-blue-100 text-blue-700" },
-                { date: "Aug 15, 2026", title: "Independence Day Celebrations & Art Fest", tag: "Function", tagColor: "bg-emerald-100 text-emerald-700" },
-                { date: "Aug 22, 2026", title: "Periodic Assessment-I Examination Schedule", tag: "Notice", tagColor: "bg-rose-100 text-rose-700" }
+                ...awards.map((a) => ({ date: a.date, title: `${a.title}, ${a.place}`, tag: a.category, tagColor: a.category === 'Sports' ? 'bg-emerald-100 text-emerald-700' : a.category === 'Academic' ? 'bg-blue-100 text-blue-700' : 'bg-amber-100 text-amber-700' })),
+                { date: String(school.founded), title: "The World School opens in Washim with pre-primary classes", tag: "Milestone", tagColor: "bg-rose-100 text-rose-700" }
               ].map((ev, idx) => (
                 <div
                   key={idx}
@@ -869,7 +813,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 8. FAQ Accordion Section */}
+      {/* 7. FAQ Accordion Section */}
       <section className="py-10 bg-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
@@ -925,7 +869,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 9. Pre-Footer Admissions CTA Panel */}
+      {/* 8. Pre-Footer Admissions CTA Panel */}
       <section className="py-16 bg-gradient-to-br from-brand-blue to-blue-900 text-white relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.05),transparent)] pointer-events-none"></div>
         <div className="max-w-5xl mx-auto px-4 text-center relative z-10">
@@ -933,7 +877,7 @@ const Home = () => {
             Ready to Give Your Child a Global Advantage?
           </h2>
           <p className="text-slate-200 text-sm max-w-xl mx-auto mb-8 leading-relaxed">
-            Download our informative prospectus, fill out the quick inquiry sheet, or schedule a physical guided tour around our digital classrooms.
+            Fill out the quick inquiry form, call us on {school.phones.office.display}, or visit our campus on Sonkhas Road, Lakhala, Washim.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4">
             <Link
@@ -946,13 +890,13 @@ const Home = () => {
               to="/contact"
               className="w-full sm:w-auto bg-white/10 hover:bg-white/15 text-white border border-white/20 py-3.5 px-8 rounded-xl font-bold transition-all text-sm"
             >
-              Contact Counselor
+              Contact the School
             </Link>
           </div>
         </div>
       </section>
 
-      {/* 10. School Tour Video Modal (State controlled) */}
+      {/* 9. School Tour Video Modal (State controlled) */}
       <AnimatePresence>
         {isVideoModalOpen && (
           <motion.div
@@ -983,15 +927,23 @@ const Home = () => {
                 </div>
                 <h4 className="text-slate-800 font-bold text-lg mb-2">Guided Campus Tour Presentation</h4>
                 <p className="text-slate-500 text-xs max-w-sm mb-6">
-                  Interactive visual tour showing classrooms, computer laboratory, sports playground, and green fields.
+                  Watch videos of our campus and school events on our YouTube channel, or visit us in person.
                 </p>
                 <div className="flex space-x-3">
+                  <a
+                    href={school.socials.youtube}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-brand-red hover:bg-brand-red/90 text-white font-bold text-xs px-5 py-2.5 rounded-lg transition-colors"
+                  >
+                    Watch on YouTube
+                  </a>
                   <Link
                     to="/contact"
                     onClick={() => setIsVideoModalOpen(false)}
-                    className="bg-brand-red hover:bg-brand-red/90 text-white font-bold text-xs px-5 py-2.5 rounded-lg transition-colors"
+                    className="border border-slate-300 text-slate-700 hover:bg-slate-100 font-bold text-xs px-5 py-2.5 rounded-lg transition-all"
                   >
-                    Schedule Physical Visit
+                    Schedule Visit
                   </Link>
                   <button
                     onClick={() => setIsVideoModalOpen(false)}

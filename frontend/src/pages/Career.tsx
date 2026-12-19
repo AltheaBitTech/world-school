@@ -20,22 +20,22 @@ const Career = () => {
 
   const openings = [
     {
-      title: "Pre-Primary Educator (Nursery / LKG / UKG)",
+      title: "Pre-Primary Teacher (Playgroup to Sr. KG)",
       dept: "Pre-Primary Section",
       qualification: "ECCEd / Montessori certified or Graduate with B.Ed. Excellent spoken English skills.",
       exp: "2 - 5 Years in reputed schools"
     },
     {
-      title: "TGT English Teacher (Grade VI to X)",
-      dept: "Secondary Section",
-      qualification: "M.A. (English) with B.Ed. CTET qualified preferred. Experience with CBSE board classes.",
+      title: "TGT / PGT Subject Teachers (Grade V to X)",
+      dept: "Middle & Secondary Section",
+      qualification: "Graduate / Post-Graduate in the subject with B.Ed. CTET qualified preferred. Experience with CBSE classes.",
       exp: "3 - 7 Years teaching board sections"
     },
     {
-      title: "Robotics & STEM Instructor",
-      dept: "IT & Laboratories Division",
-      qualification: "B.E. / B.Tech (ECE/CSE/IT) or BCA/MCA. Proficiency in basic circuitry, Arduino C, scratch logic.",
-      exp: "1 - 3 Years in tech academy / school labs"
+      title: "Primary Teacher (PRT, Grade I to IV)",
+      dept: "Primary Section",
+      qualification: "Graduate with B.Ed. / D.Ed. Good spoken English and a child-friendly approach.",
+      exp: "1 - 5 Years in schools"
     }
   ];
 
@@ -206,9 +206,9 @@ const Career = () => {
                         className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-xs text-slate-900 focus:outline-none focus:border-brand-blue focus:bg-white"
                       >
                         <option value="">Select Role</option>
-                        <option value="Pre-Primary Educator">Pre-Primary Educator</option>
-                        <option value="TGT English Teacher">TGT English Teacher</option>
-                        <option value="Robotics & STEM Instructor">Robotics & STEM Instructor</option>
+                        <option value="Pre-Primary Teacher">Pre-Primary Teacher</option>
+                        <option value="Primary Teacher (PRT)">Primary Teacher (PRT)</option>
+                        <option value="TGT / PGT Subject Teacher">TGT / PGT Subject Teacher</option>
                         <option value="Administrative Staff">Administrative Staff</option>
                       </select>
                       {errors.position && <span className="text-[10px] text-brand-red font-bold flex items-center mt-1"><AlertCircle className="w-3.5 h-3.5 mr-1" />{errors.position}</span>}

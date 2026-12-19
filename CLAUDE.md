@@ -21,7 +21,7 @@ CI (`/.github/workflows/main_world-school.yml`) only builds and deploys `fronten
 - Page modules in `src/pages/` — one file per route above; `Desk.tsx` reads the `:id` param and looks up profile data from `src/data/staff.ts`.
 - Static assets and brand imagery live under `src/assets/` and `public/` (PDFs, photo galleries, AI-generated staff headshots).
 - UI libraries: `framer-motion` for animation (`motion`, `AnimatePresence`) and `lucide-react` for icons — reuse these rather than adding alternatives.
-- Gallery (`src/pages/Gallery.tsx`) merges two sources: `import.meta.glob` over `src/assets/gallery-*` / `gallary-*` (misspelling intentionally matched), and `public/gallery-XX.jpg` files listed in the hardcoded `publicGalleryIds` array. Adding a public gallery photo requires appending its ID there; captions come from the `knownMetadata` map keyed by ID.
+- Gallery (`src/pages/Gallery.tsx`) renders `galleryPhotos` from `src/data/gallery.ts` (title, category, date, caption, size). Images live in `public/gallery/<slug>.jpg` (≤1600px, lightbox) and `public/gallery/thumbs/<slug>.jpg` (≤640px, grid). Category filter tabs come from `galleryCategories`. To add a photo, add both image sizes and append an entry.
 - `index.html` carries SEO meta, Open Graph / Twitter cards, Schema.org JSON-LD (`School` type), and two Google Fonts (Outfit + Inter). Verification placeholders (`google-site-verification`, `msvalidate.01`, `facebook-domain-verification`) use `YOUR_*_KEY_HERE` tokens — replace with real keys before marketing campaigns.
 - Vite config: `@vitejs/plugin-react` + `@tailwindcss/vite`; default dev port 5173.
 

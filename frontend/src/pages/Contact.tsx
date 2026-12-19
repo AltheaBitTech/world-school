@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Mail, Phone, MapPin, Clock, CheckCircle, UserCheck, AlertCircle } from 'lucide-react';
+import { Mail, Phone, MapPin, Globe, CheckCircle, UserCheck, AlertCircle } from 'lucide-react';
 import { submitForm, SUBMIT_ERROR_MESSAGE } from '../lib/submitForm';
+import { school } from '../data/school';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -70,7 +71,7 @@ const Contact = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <h1 className="text-4xl sm:text-5xl font-display font-black mb-4 mt-4">Contact Us</h1>
           <p className="text-slate-400 max-w-xl mx-auto text-sm sm:text-base">
-            Reach out to our administrative offices, query fees status, or connect with our academic counselor.
+            Reach out to our administrative offices, ask about fees, or plan a campus visit.
           </p>
         </div>
       </section>
@@ -94,8 +95,8 @@ const Contact = () => {
                 <div>
                   <h4 className="font-bold text-slate-800 text-sm uppercase tracking-wider mb-1">Campus Address</h4>
                   <p className="text-slate-500 text-xs sm:text-sm leading-relaxed">
-                    Lakhala Road, near bypass junction,<br />
-                    Washim, Maharashtra - 444505
+                    {school.address.line1}<br />
+                    {school.address.line2}
                   </p>
                 </div>
               </div>
@@ -107,8 +108,8 @@ const Contact = () => {
                 <div>
                   <h4 className="font-bold text-slate-800 text-sm uppercase tracking-wider mb-1">Telephone Contacts</h4>
                   <p className="text-slate-500 text-xs sm:text-sm leading-relaxed">
-                    Desk: +91 98765 43210, 07252 234567<br />
-                    Admissions Counselor: +91 98765 43211
+                    Landline: <a href={`tel:${school.phones.landline.tel}`} className="hover:text-brand-red">{school.phones.landline.display}</a><br />
+                    Mobile: <a href={`tel:${school.phones.office.tel}`} className="hover:text-brand-red">{school.phones.office.display}</a>, <a href={`tel:${school.phones.admin.tel}`} className="hover:text-brand-red">{school.phones.admin.display}</a>
                   </p>
                 </div>
               </div>
@@ -118,23 +119,23 @@ const Contact = () => {
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-slate-800 text-sm uppercase tracking-wider mb-1">Email Coordinates</h4>
+                  <h4 className="font-bold text-slate-800 text-sm uppercase tracking-wider mb-1">Email</h4>
                   <p className="text-slate-500 text-xs sm:text-sm leading-relaxed">
-                    General Queries: info@theworldschoolwashim.edu.in<br />
-                    Principal: principal@theworldschoolwashim.edu.in
+                    <a href={`mailto:${school.email}`} className="hover:text-brand-red">{school.email}</a>
                   </p>
                 </div>
               </div>
 
               <div className="flex items-start space-x-4">
                 <div className="p-3 bg-slate-50 text-brand-red rounded-xl border border-slate-100 shrink-0">
-                  <Clock className="w-5 h-5" />
+                  <Globe className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-slate-800 text-sm uppercase tracking-wider mb-1">Office Timings</h4>
+                  <h4 className="font-bold text-slate-800 text-sm uppercase tracking-wider mb-1">Follow Us</h4>
                   <p className="text-slate-500 text-xs sm:text-sm leading-relaxed">
-                    Mon - Fri: 08:00 AM - 03:00 PM<br />
-                    Sat: 08:00 AM - 01:00 PM (Sundays Closed)
+                    <a href={school.socials.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-brand-red">Facebook</a>
+                    {' · '}
+                    <a href={school.socials.youtube} target="_blank" rel="noopener noreferrer" className="hover:text-brand-red">YouTube</a>
                   </p>
                 </div>
               </div>
@@ -146,9 +147,9 @@ const Contact = () => {
                 <UserCheck className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="font-display font-bold text-sm text-slate-900">Mrs. Radhika Apte</h4>
-                <p className="text-xs text-slate-500 font-semibold mb-1">Lead Admissions Counselor</p>
-                <p className="text-[11px] text-brand-blue font-bold">Call directly: +91 98765 43211</p>
+                <h4 className="font-display font-bold text-sm text-slate-900">Admissions Office</h4>
+                <p className="text-xs text-slate-500 font-semibold mb-1">CBSE Aff. No. {school.affiliationNo} · School Code {school.schoolCode}</p>
+                <a href={`tel:${school.phones.office.tel}`} className="text-[11px] text-brand-blue font-bold">Call directly: {school.phones.office.display}</a>
               </div>
             </div>
           </div>
@@ -284,13 +285,13 @@ const Contact = () => {
         <h3 className="text-xl font-display font-black text-slate-900 mb-6">Interactive Campus Map Location</h3>
         <div className="bg-white border border-slate-100 rounded-3xl overflow-hidden p-3 shadow-md h-96 relative">
           <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14986.7231498305!2d77.1264876!3d20.1011804!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd13531bfa2cb03%3A0xe54d85ea7b21e8fd!2sWashim%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1703112345678"
+            src={school.mapEmbed}
             width="100%"
             height="100%"
             style={{ border: 0 }}
             allowFullScreen={true}
             loading="lazy"
-            title="Google Map centering Washim region"
+            title="Map: The World School, Washim"
             className="rounded-2xl"
           ></iframe>
         </div>

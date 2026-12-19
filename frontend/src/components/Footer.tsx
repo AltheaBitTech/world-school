@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, Send, Award } from 'lucide-react';
 import wslogo from '../assets/wslogo.png';
 import { submitForm, SUBMIT_ERROR_MESSAGE } from '../lib/submitForm';
+import { school } from '../data/school';
 
 const Footer = () => {
   const [email, setEmail] = useState('');
@@ -46,7 +47,7 @@ const Footer = () => {
             </p>
             <div className="flex items-center space-x-2 text-xs text-slate-400 bg-slate-900 border border-slate-800 p-3 rounded-lg">
               <Award className="w-4 h-4 text-brand-gold shrink-0 animate-pulse-subtle" />
-              <span>CBSE Affiliated School • Nursery to Grade X</span>
+              <span>CBSE Affiliated School • Playgroup to Grade X</span>
             </div>
           </div>
 
@@ -79,17 +80,17 @@ const Footer = () => {
               <li className="flex items-start space-x-3">
                 <MapPin className="w-5 h-5 text-brand-red shrink-0 mt-0.5" />
                 <span className="text-slate-400">
-                  Lakhala Road, near bypass junction,<br />
-                  Washim, Maharashtra - 444505
+                  {school.address.line1}<br />
+                  {school.address.line2}
                 </span>
               </li>
               <li className="flex items-center space-x-3">
                 <Phone className="w-5 h-5 text-brand-red shrink-0" />
-                <span className="text-slate-400">+91 98765 43210, 07252 234567</span>
+                <span className="text-slate-400">{school.phones.landline.display}, {school.phones.office.display}</span>
               </li>
               <li className="flex items-center space-x-3">
                 <Mail className="w-5 h-5 text-brand-red shrink-0" />
-                <span className="text-slate-400">info@theworldschoolwashim.edu.in</span>
+                <a href={`mailto:${school.email}`} className="text-slate-400 hover:text-white">{school.email}</a>
               </li>
             </ul>
           </div>
@@ -135,16 +136,10 @@ const Footer = () => {
             
             {/* Social Icons */}
             <div className="flex items-center space-x-4 mt-6">
-              <a href="#" className="w-8 h-8 rounded-lg bg-slate-900 hover:bg-brand-red hover:text-white border border-slate-800 flex items-center justify-center transition-colors text-slate-400" aria-label="Facebook">
+              <a href={school.socials.facebook} target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-slate-900 hover:bg-brand-red hover:text-white border border-slate-800 flex items-center justify-center transition-colors text-slate-400" aria-label="Facebook">
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.8z"/></svg>
               </a>
-              <a href="#" className="w-8 h-8 rounded-lg bg-slate-900 hover:bg-brand-red hover:text-white border border-slate-800 flex items-center justify-center transition-colors text-slate-400" aria-label="Twitter">
-                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
-              </a>
-              <a href="#" className="w-8 h-8 rounded-lg bg-slate-900 hover:bg-brand-red hover:text-white border border-slate-800 flex items-center justify-center transition-colors text-slate-400" aria-label="Instagram">
-                <svg className="w-4 h-4 stroke-current fill-none stroke-2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-              </a>
-              <a href="#" className="w-8 h-8 rounded-lg bg-slate-900 hover:bg-brand-red hover:text-white border border-slate-800 flex items-center justify-center transition-colors text-slate-400" aria-label="Youtube">
+              <a href={school.socials.youtube} target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-slate-900 hover:bg-brand-red hover:text-white border border-slate-800 flex items-center justify-center transition-colors text-slate-400" aria-label="YouTube">
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.163a3.003 3.003 0 00-2.11-2.11C19.518 3.545 12 3.545 12 3.545s-7.518 0-9.388.507a3.003 3.003 0 00-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 002.11 2.11c1.87.507 9.388.507 9.388.507s7.518 0 9.388-.507a3.003 3.003 0 002.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
               </a>
             </div>
