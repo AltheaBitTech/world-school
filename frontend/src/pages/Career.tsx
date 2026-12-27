@@ -84,7 +84,7 @@ const Career = () => {
   };
 
   return (
-    <div className="pt-24 pb-16 bg-slate-50 min-h-screen">
+    <div className="pt-32 md:pt-24 pb-16 bg-slate-50 min-h-screen">
       
       {/* Header */}
       <section className="bg-slate-950 py-16 text-white relative overflow-hidden">

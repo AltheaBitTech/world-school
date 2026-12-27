@@ -63,7 +63,7 @@ const Contact = () => {
   };
 
   return (
-    <div className="pt-24 pb-16 bg-slate-50 min-h-screen">
+    <div className="pt-32 md:pt-24 pb-16 bg-slate-50 min-h-screen">
       
       {/* Header */}
       <section className="bg-slate-950 py-16 text-white relative overflow-hidden">
@@ -109,7 +109,8 @@ const Contact = () => {
                   <h4 className="font-bold text-slate-800 text-sm uppercase tracking-wider mb-1">Telephone Contacts</h4>
                   <p className="text-slate-500 text-xs sm:text-sm leading-relaxed">
                     Landline: <a href={`tel:${school.phones.landline.tel}`} className="hover:text-brand-red">{school.phones.landline.display}</a><br />
-                    Mobile: <a href={`tel:${school.phones.office.tel}`} className="hover:text-brand-red">{school.phones.office.display}</a>, <a href={`tel:${school.phones.admin.tel}`} className="hover:text-brand-red">{school.phones.admin.display}</a>
+                    Admission Enquiry: <a href={`tel:${school.phones.office.tel}`} className="hover:text-brand-red">{school.phones.office.display}</a><br />
+                    WhatsApp: <a href={`https://wa.me/${school.whatsapp}`} target="_blank" rel="noopener noreferrer" className="hover:text-brand-red">{school.whatsappDisplay}</a>
                   </p>
                 </div>
               </div>
@@ -135,7 +136,11 @@ const Contact = () => {
                   <p className="text-slate-500 text-xs sm:text-sm leading-relaxed">
                     <a href={school.socials.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-brand-red">Facebook</a>
                     {' · '}
+                    <a href={school.socials.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-brand-red">Instagram</a>
+                    {' · '}
                     <a href={school.socials.youtube} target="_blank" rel="noopener noreferrer" className="hover:text-brand-red">YouTube</a>
+                    <br />
+                    <a href={school.socials.podarPrepFacebook} target="_blank" rel="noopener noreferrer" className="hover:text-brand-red">Podar Prep Lakhala (Facebook)</a>
                   </p>
                 </div>
               </div>

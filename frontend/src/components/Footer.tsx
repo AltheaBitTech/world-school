@@ -47,7 +47,10 @@ const Footer = () => {
             </p>
             <div className="flex items-center space-x-2 text-xs text-slate-400 bg-slate-900 border border-slate-800 p-3 rounded-lg">
               <Award className="w-4 h-4 text-brand-gold shrink-0 animate-pulse-subtle" />
-              <span>CBSE Affiliated School • Playgroup to Grade X</span>
+              <span>
+                CBSE Affiliated School • Playgroup to Grade X<br />
+                Aff. No. {school.affiliationNo} • School Code {school.schoolCode}
+              </span>
             </div>
           </div>
 
@@ -68,6 +71,7 @@ const Footer = () => {
               <Link to="/transport" className="hover:text-white hover:underline transition-all">Transport</Link>
               <Link to="/career" className="hover:text-white hover:underline transition-all">Career</Link>
               <Link to="/contact" className="hover:text-white hover:underline transition-all col-span-2">Contact Us</Link>
+              <a href={school.disclosureUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline transition-all col-span-2">Mandatory Public Disclosure</a>
             </div>
           </div>
 
@@ -84,9 +88,13 @@ const Footer = () => {
                   {school.address.line2}
                 </span>
               </li>
-              <li className="flex items-center space-x-3">
-                <Phone className="w-5 h-5 text-brand-red shrink-0" />
-                <span className="text-slate-400">{school.phones.landline.display}, {school.phones.office.display}</span>
+              <li className="flex items-start space-x-3">
+                <Phone className="w-5 h-5 text-brand-red shrink-0 mt-0.5" />
+                <span className="text-slate-400">
+                  Landline: <a href={`tel:${school.phones.landline.tel}`} className="hover:text-white">{school.phones.landline.display}</a><br />
+                  Admissions: <a href={`tel:${school.phones.office.tel}`} className="hover:text-white">{school.phones.office.display}</a><br />
+                  WhatsApp: <a href={`https://wa.me/${school.whatsapp}`} target="_blank" rel="noopener noreferrer" className="hover:text-white">{school.whatsappDisplay}</a>
+                </span>
               </li>
               <li className="flex items-center space-x-3">
                 <Mail className="w-5 h-5 text-brand-red shrink-0" />
@@ -139,10 +147,16 @@ const Footer = () => {
               <a href={school.socials.facebook} target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-slate-900 hover:bg-brand-red hover:text-white border border-slate-800 flex items-center justify-center transition-colors text-slate-400" aria-label="Facebook">
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.8z"/></svg>
               </a>
+              <a href={school.socials.instagram} target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-slate-900 hover:bg-brand-red hover:text-white border border-slate-800 flex items-center justify-center transition-colors text-slate-400" aria-label="Instagram">
+                <svg className="w-4 h-4 fill-none stroke-current" strokeWidth="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.75" className="fill-current"/></svg>
+              </a>
               <a href={school.socials.youtube} target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-slate-900 hover:bg-brand-red hover:text-white border border-slate-800 flex items-center justify-center transition-colors text-slate-400" aria-label="YouTube">
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.163a3.003 3.003 0 00-2.11-2.11C19.518 3.545 12 3.545 12 3.545s-7.518 0-9.388.507a3.003 3.003 0 00-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 002.11 2.11c1.87.507 9.388.507 9.388.507s7.518 0 9.388-.507a3.003 3.003 0 002.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
               </a>
             </div>
+            <a href={school.socials.podarPrepFacebook} target="_blank" rel="noopener noreferrer" className="inline-block mt-4 text-sm text-slate-400 hover:text-white hover:underline">
+              Podar Prep Lakhala on Facebook
+            </a>
           </div>
         </div>
 

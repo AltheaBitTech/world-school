@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Phone, Mail, Award, CheckSquare, PhoneCall, ChevronDown } from 'lucide-react';
+import { Menu, X, Phone, Mail, Award, CheckSquare, PhoneCall, ChevronDown, MessageSquare } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import wslogo from '../assets/wslogo.png';
 import { school } from '../data/school';
@@ -13,6 +13,8 @@ interface DropdownItem {
 interface NavLink {
   name: string;
   path?: string;
+  /** External URL or static file, opened in a new tab */
+  href?: string;
   dropdown?: DropdownItem[];
 }
 
@@ -57,6 +59,7 @@ const Navbar = () => {
     },
     { name: 'Admissions', path: '/admissions' },
     { name: 'Contact', path: '/contact' },
+    { name: 'Mandatory Public Disclosure', href: school.disclosureUrl },
   ];
 
   const isLinkActive = (link: NavLink) => {
@@ -90,12 +93,20 @@ const Navbar = () => {
             className="bg-slate-900 text-slate-300 border-b border-slate-800 py-2 overflow-hidden"
           >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-2 md:gap-0 text-[11px] md:text-xs font-semibold">
-              <div className="flex items-center space-x-4 md:space-x-6">
-                <a href={`tel:${school.phones.office.tel}`} className="flex items-center space-x-1.5 text-brand-gold hover:text-white transition-colors">
+              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 lg:gap-x-6">
+                <a href={`tel:${school.phones.landline.tel}`} className="flex items-center space-x-1.5 text-brand-gold hover:text-white transition-colors" title="Landline">
                   <Phone className="w-3.5 h-3.5 text-brand-gold shrink-0" />
+                  <span>{school.phones.landline.display}</span>
+                </a>
+                <a href={`tel:${school.phones.office.tel}`} className="flex items-center space-x-1.5 text-brand-gold hover:text-white transition-colors" title="Admission enquiry">
+                  <PhoneCall className="w-3.5 h-3.5 text-brand-gold shrink-0" />
                   <span>{school.phones.office.display}</span>
                 </a>
-                <a href={`mailto:${school.email}`} className="flex items-center space-x-1.5 text-brand-gold hover:text-white transition-colors">
+                <a href={`https://wa.me/${school.whatsapp}`} target="_blank" rel="noopener noreferrer" className="flex items-center space-x-1.5 text-brand-gold hover:text-white transition-colors" title="WhatsApp">
+                  <MessageSquare className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <span>WhatsApp: {school.whatsappDisplay}</span>
+                </a>
+                <a href={`mailto:${school.email}`} className="hidden lg:flex items-center space-x-1.5 text-brand-gold hover:text-white transition-colors">
                   <Mail className="w-3.5 h-3.5 text-brand-gold shrink-0" />
                   <span>{school.email}</span>
                 </a>
@@ -104,9 +115,9 @@ const Navbar = () => {
               <div className="flex items-center space-x-4">
                 <span className="flex items-center space-x-1 bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-full text-slate-300">
                   <Award className="w-3.5 h-3.5 text-brand-gold mr-1" />
-                  <span>CBSE Aff. No. {school.affiliationNo}</span>
+                  <span>CBSE Aff. No. {school.affiliationNo} • School Code {school.schoolCode}</span>
                 </span>
-                <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider hidden sm:inline">
+                <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider hidden xl:inline">
                   Playgroup to Grade X
                 </span>
               </div>
@@ -142,7 +153,7 @@ const Navbar = () => {
             </Link>
 
             {/* Desktop Nav Items */}
-            <div className="hidden xl:flex items-center space-x-1 lg:space-x-1.5">
+            <div className="hidden xl:flex items-center space-x-0.5">
               {navLinks.map((link) => {
                 const isActive = isLinkActive(link);
                 
@@ -150,7 +161,7 @@ const Navbar = () => {
                   return (
                     <div key={link.name} className="relative group py-2">
                       <button
-                        className={`flex items-center space-x-1 text-xs xl:text-sm font-extrabold px-3 py-2 transition-all duration-300 rounded-lg cursor-pointer ${
+                        className={`flex items-center space-x-1 text-[13px] whitespace-nowrap font-extrabold px-2.5 py-2 transition-all duration-300 rounded-lg cursor-pointer ${
                           isActive
                             ? 'text-brand-red font-black'
                             : 'text-slate-600 hover:text-brand-red hover:bg-slate-50/50'
@@ -192,11 +203,24 @@ const Navbar = () => {
                   );
                 }
 
+                if (link.href) {
+                  return (
+                    <a
+                      key={link.name}
+                      href={link.href}
+                      target="_blank" rel="noopener noreferrer"
+                      className="text-[13px] font-extrabold leading-tight px-2.5 py-2 rounded-lg text-slate-600 hover:text-brand-red hover:bg-slate-50/50 transition-all duration-300"
+                    >
+                      <span className="block w-max max-w-32">{link.name}</span>
+                    </a>
+                  );
+                }
+
                 return (
                   <Link
                     key={link.path}
                     to={link.path!}
-                    className={`relative text-xs xl:text-sm font-extrabold px-3 py-2 transition-all duration-300 rounded-lg group ${
+                    className={`relative text-[13px] whitespace-nowrap font-extrabold px-2.5 py-2 transition-all duration-300 rounded-lg group ${
                       isActive
                         ? 'text-brand-red font-black'
                         : 'text-slate-600 hover:text-brand-red hover:bg-slate-50/50'
@@ -221,7 +245,7 @@ const Navbar = () => {
               
               <Link
                 to="/admissions"
-                className="flex items-center space-x-2 bg-gradient-to-r from-brand-red to-rose-600 text-white px-4.5 py-2.5 rounded-xl font-bold text-xs lg:text-sm shadow-md shadow-brand-red/20 hover:shadow-lg hover:shadow-brand-red/35 hover:scale-[1.03] active:scale-95 transition-all ml-3 border border-transparent"
+                className="flex items-center space-x-2 bg-gradient-to-r from-brand-red to-rose-600 text-white px-4.5 py-2.5 rounded-xl font-bold text-[13px] whitespace-nowrap shadow-md shadow-brand-red/20 hover:shadow-lg hover:shadow-brand-red/35 hover:scale-[1.03] active:scale-95 transition-all ml-3 border border-transparent"
               >
                 <CheckSquare className="w-4 h-4" />
                 <span>Apply Now</span>
@@ -251,7 +275,7 @@ const Navbar = () => {
               transition={{ duration: 0.3 }}
               className="xl:hidden bg-white border-t border-slate-100 overflow-hidden"
             >
-              <div className="px-4 pt-3 pb-8 space-y-1">
+              <div className="px-4 pt-3 pb-24 md:pb-8 space-y-1 max-h-[calc(100dvh-11rem)] overflow-y-auto">
                 {navLinks.map((link) => {
                   const isActive = isLinkActive(link);
 
@@ -288,6 +312,20 @@ const Navbar = () => {
                           </div>
                         )}
                       </div>
+                    );
+                  }
+
+                  if (link.href) {
+                    return (
+                      <a
+                        key={link.name}
+                        href={link.href}
+                        target="_blank" rel="noopener noreferrer"
+                        onClick={() => setIsOpen(false)}
+                        className="block px-4 py-3 rounded-lg text-base font-bold text-slate-600 hover:text-brand-red hover:bg-slate-50 transition-all"
+                      >
+                        {link.name}
+                      </a>
                     );
                   }
 

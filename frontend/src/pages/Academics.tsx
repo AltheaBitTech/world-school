@@ -1,5 +1,6 @@
 import { Music, Calendar, FileText, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { school } from '../data/school';
 
 const Academics = () => {
   const sections = [
@@ -29,7 +30,7 @@ const Academics = () => {
     <div className="pb-16 bg-slate-50 min-h-screen">
       
       {/* Header */}
-      <section className="bg-slate-950 pt-28 pb-16 text-white relative overflow-hidden">
+      <section className="bg-slate-950 pt-52 md:pt-44 pb-16 text-white relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-brand-red/10 rounded-full blur-3xl"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <h1 className="text-4xl sm:text-5xl font-display font-black mb-4">Academic Programs</h1>
@@ -120,7 +121,7 @@ const Academics = () => {
                   <ChevronRight className="w-4 h-4 text-slate-400" />
                 </a>
                 <a
-                  href="https://www.theworldschoolwashim.com/assets/mandatory/mandatory-Public-disclosure.pdf"
+                  href={school.disclosureUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-100 text-xs font-bold text-slate-700 transition-colors"

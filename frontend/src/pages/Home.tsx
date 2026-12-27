@@ -33,18 +33,18 @@ const SLIDE_DURATION = 6000;
 
 const HERO_BANNERS = [
   {
-    url: '/school_campus_front.png',
+    url: '/school_campus_front.jpg',
     tag: 'Our Campus',
     title: 'A CBSE School Since 2010',
     desc: 'Our campus on Sonkhas Road, Lakhala, Washim: the first of its kind school in Washim.',
-    position: 'center 70%',
+    position: '18% center',
   },
   {
-    url: '/school_classroom.png',
+    url: '/school_classroom.jpg',
     tag: 'Academics',
     title: 'Digital Classrooms',
     desc: 'Experiential learning with digital classrooms and individual attention for every student.',
-    position: 'center 45%',
+    position: 'center 5%',
   },
 ];
 
@@ -318,6 +318,7 @@ const Home = () => {
               >
                 <span className="flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />CBSE Affiliation</span>
                 <span className="flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />Aff. No. {school.affiliationNo}</span>
+                <span className="flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />School Code {school.schoolCode}</span>
                 <span className="flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />Since {school.founded}</span>
               </motion.div>
             </div>
@@ -421,6 +422,28 @@ const Home = () => {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Official links */}
+      <section className="bg-white pt-8 px-4 sm:px-6 lg:px-8" aria-label="Official links">
+        <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-3">
+          <a href={school.disclosureUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 bg-brand-blue hover:bg-brand-blue/90 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition-colors">
+            Mandatory Public Disclosure
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
+          <a href={school.socials.facebook} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 bg-white border border-slate-200 text-slate-700 hover:text-brand-red hover:border-brand-red/40 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition-colors">
+            Facebook
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
+          <a href={school.socials.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 bg-white border border-slate-200 text-slate-700 hover:text-brand-red hover:border-brand-red/40 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition-colors">
+            Instagram
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
+          <a href={school.socials.podarPrepFacebook} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 bg-white border border-slate-200 text-slate-700 hover:text-brand-red hover:border-brand-red/40 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition-colors">
+            Podar Prep Lakhala (Facebook)
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
         </div>
       </section>
 

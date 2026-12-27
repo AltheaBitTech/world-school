@@ -17,7 +17,7 @@ const Events = () => {
     : events.filter(e => e.category === filter);
 
   return (
-    <div className="pt-24 pb-16 bg-slate-50 min-h-screen">
+    <div className="pt-32 md:pt-24 pb-16 bg-slate-50 min-h-screen">
       
       {/* Header */}
       <section className="bg-slate-950 py-16 text-white relative overflow-hidden">
@@ -94,6 +94,10 @@ const Events = () => {
                 <a href={school.socials.facebook} target="_blank" rel="noopener noreferrer" className="block bg-blue-50 border border-blue-100 p-4 rounded-xl text-xs text-slate-700 hover:bg-blue-100 transition-colors">
                   <span className="font-bold text-brand-blue block mb-1">Facebook</span>
                   School notices, event photos and announcements.
+                </a>
+                <a href={school.socials.instagram} target="_blank" rel="noopener noreferrer" className="block bg-amber-50 border border-amber-100 p-4 rounded-xl text-xs text-slate-700 hover:bg-amber-100 transition-colors">
+                  <span className="font-bold text-amber-700 block mb-1">Instagram</span>
+                  Photos and reels from everyday school life.
                 </a>
                 <a href={school.socials.youtube} target="_blank" rel="noopener noreferrer" className="block bg-rose-50 border border-rose-100 p-4 rounded-xl text-xs text-slate-700 hover:bg-rose-100 transition-colors">
                   <span className="font-bold text-brand-red block mb-1">YouTube</span>

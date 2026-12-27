@@ -13,7 +13,7 @@ const Desk = () => {
   }
 
   return (
-    <div className="pt-24 pb-16 bg-slate-50 min-h-screen">
+    <div className="pt-32 md:pt-24 pb-16 bg-slate-50 min-h-screen">
       {/* Back button and page indicator */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
         <Link

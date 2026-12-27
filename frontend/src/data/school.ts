@@ -18,12 +18,17 @@ export const school = {
     office: { display: '+91 88620 86066', tel: '+918862086066' },
     admin: { display: '+91 75583 48200', tel: '+917558348200' },
   },
-  whatsapp: '918862086066',
+  // wa.me format: country code + number, digits only
+  whatsapp: '917558348200',
+  whatsappDisplay: '+91 75583 48200',
   email: 'wsc.washim@gmail.com',
   socials: {
     facebook: 'https://www.facebook.com/TheWorldSchoolWashim/',
-    youtube: 'https://www.youtube.com/@theworldschoolwashim9062',
+    youtube: 'https://www.youtube.com/channel/UCLDIaO_3Chvkm_kfEIjXfkw',
+    instagram: 'https://www.instagram.com/theworldschoolwashim/',
+    podarPrepFacebook: 'https://www.facebook.com/profile.php?id=61570224125030',
   },
+  disclosureUrl: '/mandatory-public-disclosure.pdf',
   mapEmbed:
     'https://maps.google.com/maps?q=The%20World%20School%2C%20Sonkhas%20Road%2C%20Lakhala%2C%20Washim%20444505&z=15&output=embed',
   mission:
