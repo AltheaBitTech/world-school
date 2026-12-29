@@ -1,7 +1,8 @@
-import { useState, useEffect, useCallback } from 'react';
-import { Camera, Calendar, Tag, Eye, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useState, useCallback } from 'react';
+import { Camera, Calendar, Eye } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { galleryPhotos as photos, galleryCategories } from '../data/gallery';
+import Lightbox from '../components/Lightbox';
 
 const categories = ['All', ...galleryCategories];
 const countFor = (cat: string) => (cat === 'All' ? photos.length : photos.filter((p) => p.category === cat).length);
@@ -26,23 +27,6 @@ const Gallery = () => {
       idx === null ? idx : (idx + delta + filteredPhotos.length) % filteredPhotos.length
     );
   }, [filteredPhotos.length]);
-
-  const showNext = (e: React.MouseEvent) => { e.stopPropagation(); step(1); };
-  const showPrev = (e: React.MouseEvent) => { e.stopPropagation(); step(-1); };
-
-  // Keyboard: Esc closes, arrows navigate
-  useEffect(() => {
-    if (selectedPhotoIdx === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeLightbox();
-      else if (e.key === 'ArrowRight') step(1);
-      else if (e.key === 'ArrowLeft') step(-1);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [selectedPhotoIdx, step, closeLightbox]);
-
-  const selected = selectedPhotoIdx !== null ? filteredPhotos[selectedPhotoIdx] : null;
 
   return (
     <div className="pt-32 md:pt-24 pb-16 bg-slate-50 min-h-screen">
@@ -141,80 +125,7 @@ const Gallery = () => {
         )}
       </section>
 
-      {/* Lightbox Modal */}
-      <AnimatePresence>
-        {selected && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={closeLightbox}
-            className="fixed inset-0 bg-slate-950/95 backdrop-blur-md z-50 flex items-center justify-center p-4"
-          >
-            <button
-              onClick={closeLightbox}
-              className="absolute top-6 right-6 text-white hover:text-brand-red p-2 border border-slate-800 rounded-lg bg-slate-900/60 cursor-pointer"
-            >
-              <X className="w-6 h-6" />
-            </button>
-
-            <button
-              onClick={showPrev}
-              className="absolute left-4 md:left-8 text-white hover:bg-white/10 p-3 rounded-full border border-white/10 transition-colors cursor-pointer"
-            >
-              <ChevronLeft className="w-6 h-6" />
-            </button>
-
-            <motion.div
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              onClick={e => e.stopPropagation()}
-              className="bg-slate-900 border border-slate-800 rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl relative"
-            >
-              <div className="bg-slate-950 flex items-center justify-center relative">
-                <img
-                  key={selected.id}
-                  src={selected.src}
-                  alt={selected.title}
-                  width={selected.width}
-                  height={selected.height}
-                  className="w-full h-auto max-h-[65vh] object-contain"
-                />
-                <span className="absolute top-4 left-4 text-[10px] text-slate-300 font-bold bg-slate-950/70 px-3 py-1.5 rounded-lg border border-slate-800">
-                  {selectedPhotoIdx! + 1} / {filteredPhotos.length}
-                </span>
-              </div>
-              
-              <div className="p-6 bg-slate-900 text-white">
-                <div className="flex items-center space-x-2 text-brand-gold text-xs font-bold uppercase tracking-wider mb-2">
-                  <Tag className="w-3.5 h-3.5 mr-1" />
-                  <span>{selected.category}</span>
-                  {selected.date && (
-                    <>
-                      <span className="text-slate-600">•</span>
-                      <span className="text-slate-400 font-medium">{selected.date}</span>
-                    </>
-                  )}
-                </div>
-                <h3 className="font-display font-black text-xl mb-2">
-                  {selected.title}
-                </h3>
-                <p className="text-slate-400 text-sm leading-relaxed">
-                  {selected.desc}
-                </p>
-              </div>
-            </motion.div>
-
-            <button
-              onClick={showNext}
-              className="absolute right-4 md:right-8 text-white hover:bg-white/10 p-3 rounded-full border border-white/10 transition-colors cursor-pointer"
-            >
-              <ChevronRight className="w-6 h-6" />
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <Lightbox photos={filteredPhotos} index={selectedPhotoIdx} onClose={closeLightbox} onStep={step} />
 
     </div>
   );
