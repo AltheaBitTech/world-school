@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Mail, Phone, MapPin, Globe, CheckCircle, UserCheck, AlertCircle } from 'lucide-react';
+import { Mail, Phone, MapPin, Globe, CheckCircle, UserCheck, AlertCircle, Star, ArrowUpRight, PenLine } from 'lucide-react';
 import { submitForm, SUBMIT_ERROR_MESSAGE } from '../lib/submitForm';
 import { school } from '../data/school';
 
@@ -282,6 +282,45 @@ const Contact = () => {
             </div>
           </div>
 
+        </div>
+      </section>
+
+      {/* Google Reviews */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8" aria-labelledby="google-reviews-heading">
+        <div className="bg-white border border-slate-100 rounded-3xl p-6 sm:p-8 shadow-md flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div className="flex items-start space-x-4">
+            <div className="p-3 bg-slate-50 text-brand-gold rounded-xl border border-slate-100 shrink-0">
+              <Star className="w-6 h-6" />
+            </div>
+            <div>
+              <h3 id="google-reviews-heading" className="text-xl font-display font-black text-slate-900 mb-1">Google Reviews</h3>
+              <p className="text-slate-500 text-sm leading-relaxed">
+                See what parents say about our school, or share your own experience on Google.
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+            <a
+              href={school.google.listingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 bg-brand-blue hover:bg-brand-blue/90 text-white text-sm font-bold px-6 py-3 rounded-xl transition-colors"
+            >
+              Read our reviews on Google
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+            {school.google.writeReviewUrl && (
+              <a
+                href={school.google.writeReviewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 bg-white border border-slate-200 text-slate-700 hover:text-brand-red hover:border-brand-red/40 text-sm font-bold px-6 py-3 rounded-xl transition-colors"
+              >
+                <PenLine className="w-4 h-4" />
+                Write a review
+              </a>
+            )}
+          </div>
         </div>
       </section>
 

@@ -31,6 +31,13 @@ export const school = {
   disclosureUrl: '/mandatory-public-disclosure.pdf',
   mapEmbed:
     'https://maps.google.com/maps?q=The%20World%20School%2C%20Sonkhas%20Road%2C%20Lakhala%2C%20Washim%20444505&z=15&output=embed',
+  google: {
+    listingUrl:
+      'https://www.google.com/maps/search/?api=1&query=The%20World%20School%2C%20Sonkhas%20Road%2C%20Lakhala%2C%20Washim%20444505',
+    // Google Business Profile > "Ask for reviews" link. The "Write a review"
+    // button stays hidden while this is empty.
+    writeReviewUrl: '' as string,
+  },
   mission:
     'The World School strives to provide quality education with values. Our motto is to foster self-discipline, social responsibility and global consciousness in every learner.',
   vision:

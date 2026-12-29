@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, type CSSProperties } from 'react';
 import { motion, AnimatePresence, useMotionValue, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
@@ -38,6 +38,7 @@ const HERO_BANNERS = [
     title: 'A CBSE School Since 2010',
     desc: 'Our campus on Sonkhas Road, Lakhala, Washim: the first of its kind school in Washim.',
     position: '18% center',
+    mobilePosition: '35% center',
   },
   {
     url: '/school_classroom.jpg',
@@ -45,6 +46,7 @@ const HERO_BANNERS = [
     title: 'Digital Classrooms',
     desc: 'Experiential learning with digital classrooms and individual attention for every student.',
     position: 'center 5%',
+    mobilePosition: 'center 10%',
   },
 ];
 
@@ -164,9 +166,10 @@ const Home = () => {
   return (
     <div className="flex flex-col overflow-x-hidden">
       
-      {/* 1. Hero Banner: full-width photo slideshow */}
+      {/* 1. Hero Banner: photo band above the text on small screens, full-bleed
+          background from lg up. Small-screen top padding clears the fixed header. */}
       <section
-        className="relative min-h-[88vh] lg:min-h-screen flex items-center overflow-hidden bg-slate-950 pt-48 pb-28 sm:pt-40 lg:pt-44 lg:pb-36"
+        className="relative lg:min-h-screen flex flex-col lg:flex-row lg:items-center overflow-hidden bg-slate-950 pt-[172px] min-[480px]:pt-[152px] md:pt-32 pb-28 lg:pt-44 lg:pb-36"
         aria-roledescription="carousel"
         aria-label="The World School highlights"
         onTouchStart={(e) => { touchStartX.current = e.touches[0].clientX; }}
@@ -178,7 +181,7 @@ const Home = () => {
         }}
       >
         {/* Background slides: crossfade + slow Ken Burns zoom */}
-        <div className="absolute inset-0">
+        <div className="relative w-full shrink-0 aspect-[4/3] sm:aspect-[16/9] overflow-hidden lg:absolute lg:inset-0 lg:aspect-auto">
           <AnimatePresence initial={false}>
             <motion.div
               key={activeSlide}
@@ -191,8 +194,11 @@ const Home = () => {
               <motion.img
                 src={HERO_BANNERS[activeSlide].url}
                 alt={HERO_BANNERS[activeSlide].title}
-                className="w-full h-full object-cover"
-                style={{ objectPosition: HERO_BANNERS[activeSlide].position }}
+                className="w-full h-full object-cover object-(--pos-mobile) lg:object-(--pos)"
+                style={{
+                  '--pos': HERO_BANNERS[activeSlide].position,
+                  '--pos-mobile': HERO_BANNERS[activeSlide].mobilePosition,
+                } as CSSProperties}
                 initial={{ scale: prefersReducedMotion ? 1 : 1.04 }}
                 animate={{ scale: prefersReducedMotion ? 1 : 1.14 }}
                 transition={{ duration: SLIDE_DURATION / 1000 + 1.5, ease: 'linear' }}
@@ -201,22 +207,11 @@ const Home = () => {
           </AnimatePresence>
 
           {/* Readability overlays */}
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-brand-blue/75 to-brand-blue/10"></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/40"></div>
-          <div
-            className="absolute inset-0 opacity-[0.07] pointer-events-none"
-            style={{
-              backgroundImage:
-                'linear-gradient(rgba(255,255,255,.7) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.7) 1px, transparent 1px)',
-              backgroundSize: '56px 56px',
-              maskImage: 'linear-gradient(to right, black, transparent 75%)',
-              WebkitMaskImage: 'linear-gradient(to right, black, transparent 75%)',
-            }}
-          ></div>
-          <div className="absolute -bottom-40 -left-40 w-[560px] h-[560px] rounded-full bg-brand-red/20 blur-3xl animate-pulse-subtle pointer-events-none"></div>
+          <div className="hidden lg:block absolute inset-0 bg-gradient-to-r lg:from-slate-950/80 lg:via-slate-950/45 lg:via-40% lg:to-transparent lg:to-70%"></div>
+          <div className="absolute inset-x-0 bottom-0 h-1/5 bg-gradient-to-t from-slate-950 to-transparent lg:h-full lg:from-slate-950/45 lg:via-transparent lg:to-slate-950/25"></div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 lg:pt-0 relative z-10 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-end">
 
             {/* Left: heading, highlights and CTAs */}
@@ -225,7 +220,7 @@ const Home = () => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
-                className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md border border-white/20 text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest shadow-lg"
+                className="inline-flex items-center space-x-2 bg-slate-950/45 backdrop-blur-md border border-white/20 text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest shadow-lg"
               >
                 <Sparkles className="w-4 h-4 text-brand-gold" />
                 <span>Admissions Open</span>
@@ -254,7 +249,7 @@ const Home = () => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
-                className="text-lg sm:text-xl font-display font-bold text-white/90"
+                className="text-lg sm:text-xl font-display font-bold text-white drop-shadow-md"
               >
                 CBSE Affiliated • Playgroup to Grade X
               </motion.p>
@@ -263,7 +258,7 @@ const Home = () => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.25 }}
-                className="text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed font-medium"
+                className="text-slate-100 text-sm sm:text-base max-w-xl leading-relaxed font-medium drop-shadow-md"
               >
                 Quality education with values since {school.founded}. We nurture "The Worldlings" to be progressive, humble, patriotic and well-cultured citizens.
               </motion.p>
@@ -278,7 +273,7 @@ const Home = () => {
                 {heroHighlights.map(({ label, icon: Icon }) => (
                   <span
                     key={label}
-                    className="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-sm border border-white/15 text-white text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full"
+                    className="inline-flex items-center gap-1.5 bg-slate-950/45 backdrop-blur-sm border border-white/20 text-white text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full"
                   >
                     <Icon className="w-4 h-4 text-brand-gold" />
                     {label}
@@ -302,7 +297,7 @@ const Home = () => {
                 </Link>
                 <button
                   onClick={() => setIsVideoModalOpen(true)}
-                  className="w-full sm:w-auto bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/30 px-8 py-4 rounded-xl font-bold text-base transition-all flex items-center justify-center space-x-2 hover:scale-[1.02] active:scale-95 cursor-pointer"
+                  className="w-full sm:w-auto bg-slate-950/45 hover:bg-slate-950/65 backdrop-blur-md text-white border border-white/30 px-8 py-4 rounded-xl font-bold text-base transition-all flex items-center justify-center space-x-2 hover:scale-[1.02] active:scale-95 cursor-pointer"
                 >
                   <Play className="w-4 h-4 fill-white text-white" />
                   <span>Book Campus Visit</span>
@@ -314,7 +309,7 @@ const Home = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.8, delay: 0.6 }}
-                className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] font-bold text-slate-300/80 uppercase tracking-widest pt-2"
+                className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] font-bold text-slate-100 uppercase tracking-widest pt-2 drop-shadow-md"
               >
                 <span className="flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />CBSE Affiliation</span>
                 <span className="flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />Aff. No. {school.affiliationNo}</span>
@@ -331,7 +326,7 @@ const Home = () => {
               className="lg:col-span-5 flex lg:justify-end"
             >
               <div
-                className="w-full max-w-md bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 shadow-2xl"
+                className="w-full max-w-md bg-slate-950/55 backdrop-blur-md border border-white/15 rounded-2xl p-5 shadow-2xl"
                 onMouseEnter={() => setIsHeroPaused(true)}
                 onMouseLeave={() => setIsHeroPaused(false)}
                 onFocus={() => setIsHeroPaused(true)}
@@ -360,7 +355,7 @@ const Home = () => {
                       <h2 className="font-display font-black text-lg sm:text-xl text-white leading-tight">
                         {HERO_BANNERS[activeSlide].title}
                       </h2>
-                      <p className="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-slate-100 mt-1.5 leading-relaxed">
                         {HERO_BANNERS[activeSlide].desc}
                       </p>
                     </motion.div>
