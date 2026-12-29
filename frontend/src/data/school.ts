@@ -45,9 +45,15 @@ export const school = {
 } as const;
 
 // Videos from the school's YouTube channel (newest first). Add new uploads here.
+// Age-restricted or sign-in-only videos can't play inside the site, so leave them out.
 export const videos = [
-  { id: '_hbilmlwoss', title: 'Visit of IC Members', date: 'Feb 2020' },
-  { id: 'Ff8fBesoosw', title: 'Visit of IC Members', date: 'Dec 2019' },
+  { id: 'pkyEcF4yIsE', title: 'Annual Day 2025', date: 'Dec 2025' },
+  { id: 'aDa4iElgr7U', title: 'Admissions Film 2024-25', date: 'Apr 2024' },
+  { id: '2bdEDQINf9U', title: 'The World School, Washim', date: 'Feb 2024' },
+  { id: '5YLDL-4Mumc', title: 'A Glimpse of the Grand Annual Day Celebration', date: 'Dec 2023' },
+  { id: '1yaJDu1p_wc', title: 'Annual Day 2023', date: 'Dec 2023' },
+  { id: 'dtkI7uW0F-A', title: 'School Promotion Video', date: 'Mar 2023' },
+  { id: 'joia_qLP83A', title: 'A Center of Quality Education', date: 'Mar 2023' },
 ];
 
 export interface FeeInstallment {

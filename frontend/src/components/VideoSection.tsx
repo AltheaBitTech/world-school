@@ -73,40 +73,44 @@ const VideoSection = () => {
             </div>
           </div>
 
-          {/* Playlist */}
-          <div className="lg:col-span-4 flex flex-col gap-4">
-            {videos.map((v, idx) => (
-              <button
-                key={v.id}
-                onClick={() => select(idx)}
-                className={`flex items-center gap-4 p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                  idx === activeIdx
-                    ? 'bg-white border-brand-red/40 shadow-md'
-                    : 'bg-white/60 border-slate-200 hover:bg-white hover:shadow-sm'
-                }`}
-              >
-                <div className="relative w-32 aspect-video rounded-lg overflow-hidden shrink-0 bg-slate-200">
-                  <img src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`} alt="" className="w-full h-full object-cover" loading="lazy" />
-                  <div className="absolute inset-0 flex items-center justify-center bg-slate-950/20">
-                    <Play className="w-5 h-5 fill-white text-white" />
-                  </div>
-                </div>
-                <div className="min-w-0">
-                  <p className="font-display font-bold text-sm text-slate-900 line-clamp-2">{v.title}</p>
-                  <p className="text-xs text-slate-500 font-semibold mt-1">{v.date}</p>
-                </div>
-              </button>
-            ))}
+          {/* Playlist: scrolls inside the player's height on large screens */}
+          <div className="lg:col-span-4 relative">
+            <div className="flex flex-col gap-4 lg:absolute lg:inset-0">
+              <div className="flex flex-col gap-3 max-h-96 lg:max-h-none lg:flex-1 min-h-0 overflow-y-auto overscroll-contain pr-1">
+                {videos.map((v, idx) => (
+                  <button
+                    key={v.id}
+                    onClick={() => select(idx)}
+                    className={`flex shrink-0 items-center gap-4 p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                      idx === activeIdx
+                        ? 'bg-white border-brand-red/40 shadow-md'
+                        : 'bg-white/60 border-slate-200 hover:bg-white hover:shadow-sm'
+                    }`}
+                  >
+                    <div className="relative w-32 aspect-video rounded-lg overflow-hidden shrink-0 bg-slate-200">
+                      <img src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`} alt="" className="w-full h-full object-cover" loading="lazy" />
+                      <div className="absolute inset-0 flex items-center justify-center bg-slate-950/20">
+                        <Play className="w-5 h-5 fill-white text-white" />
+                      </div>
+                    </div>
+                    <div className="min-w-0">
+                      <p className="font-display font-bold text-sm text-slate-900 line-clamp-2">{v.title}</p>
+                      <p className="text-xs text-slate-500 font-semibold mt-1">{v.date}</p>
+                    </div>
+                  </button>
+                ))}
+              </div>
 
-            <a
-              href={school.socials.youtube}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-auto inline-flex items-center justify-center gap-2 bg-slate-950 hover:bg-slate-900 text-white font-bold text-sm px-5 py-3 rounded-xl transition-colors"
-            >
-              <span>Visit Our YouTube Channel</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
+              <a
+                href={school.socials.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 inline-flex items-center justify-center gap-2 bg-slate-950 hover:bg-slate-900 text-white font-bold text-sm px-5 py-3 rounded-xl transition-colors"
+              >
+                <span>Visit Our YouTube Channel</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            </div>
           </div>
         </div>
       </div>
